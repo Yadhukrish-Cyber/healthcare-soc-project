@@ -1,0 +1,11 @@
+Detection,Name,Tactic,Technique,Sub-technique,Rationale,Evidence screenshot
+D01,Brute force on clinical workstation,Credential Access,T1110 Brute Force,,>=5 failed logons (4625) in 10 min,17-incidents-list.png
+D02,Brute force then success,Credential Access; Defense Evasion,T1110 Brute Force; T1078 Valid Accounts,,Success (4624) after failures,
+D03,Encoded PowerShell,Execution,T1059 Command and Scripting Interpreter,T1059.001 PowerShell,-EncodedCommand in 4688 command line,13-kql-encoded-ps.png
+D04,New local admin,Persistence; Privilege Escalation,T1136 Create Account; T1098 Account Manipulation,T1136.001 Local Account,4720 + 4732 Administrators,
+D05,Suspicious scheduled task,Persistence; Execution,T1053 Scheduled Task/Job,T1053.005 Scheduled Task,4698 non-Microsoft task,
+D06,Discovery burst,Discovery,T1087 Account Discovery; T1082 System Information Discovery,T1087.001 Local Account,>=4 recon tools in 10 min,
+D07,Patient-data honeyfile access,Collection,T1005 Data from Local System,,4663 on decoy patient export,
+D08,Mass file rename (ransomware precursor),Impact,T1486 Data Encrypted for Impact,,>=20 DELETE accesses in 5 min,
+D09,Audit policy tampering,Defense Evasion,T1562 Impair Defenses,T1562.002 Disable Windows Event Logging,4719,
+D10,After-hours clinical logon,Defense Evasion; Persistence; Initial Access,T1078 Valid Accounts,,4624 type 2/10 outside shift,

@@ -1,0 +1,167 @@
+// =====================================================================
+// St. Aurelia General Hospital - SOC KQL library (20 queries)
+// Table: SecurityEvent (Windows Security Events via AMA connector)
+// Tip: save each one in Sentinel > Logs > Save > Save as query,
+//      category "St Aurelia SOC". TimeGenerated is in UTC.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// PART A - BASICS (Queries 1-5)
+// ---------------------------------------------------------------------
+
+// Q01 - Display recent events
+SecurityEvent
+| take 20
+
+// Q02 - Filter on time
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| take 100
+
+// Q03 - Count events
+SecurityEvent
+| summarize Count = count()
+
+// Q04 - Group by account
+SecurityEvent
+| summarize Count = count() by Account
+| sort by Count desc
+
+// Q05 - Failed logons per account and computer
+SecurityEvent
+| where EventID == 4625
+| summarize FailedAttempts = count() by Account, Computer
+| sort by FailedAttempts desc
+
+
+// ---------------------------------------------------------------------
+// PART B - SECURITY INVESTIGATION (Queries 6-15)
+// ---------------------------------------------------------------------
+
+// Q06 - Which event types do we collect? (shows the data you have)
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| summarize Count = count() by EventID, Activity
+| sort by Count desc
+
+// Q07 - Failed logons over time (chart for the report)
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4625
+| summarize Failed = count() by bin(TimeGenerated, 5m), TargetAccount
+| render timechart
+
+// Q08 - Brute force followed by a successful logon (join)
+let failures = SecurityEvent
+    | where TimeGenerated > ago(1d)
+    | where EventID == 4625
+    | summarize FailedCount = count(), FirstFail = min(TimeGenerated), LastFail = max(TimeGenerated)
+        by TargetAccount, Computer
+    | where FailedCount >= 5;
+SecurityEvent
+| where TimeGenerated > ago(1d)
+| where EventID == 4624
+| project SuccessTime = TimeGenerated, TargetAccount, Computer, LogonType, IpAddress
+| join kind=inner failures on TargetAccount, Computer
+| where SuccessTime between (FirstFail .. (LastFail + 30m))
+| project TargetAccount, Computer, FailedCount, FirstFail, LastFail, SuccessTime, LogonType, IpAddress
+
+// Q09 - Process creation with command lines
+SecurityEvent
+| where TimeGenerated > ago(1d)
+| where EventID == 4688
+| project TimeGenerated, Computer, Account, NewProcessName, CommandLine, ParentProcessName
+| sort by TimeGenerated desc
+
+// Q10 - Encoded PowerShell, with the command decoded (T1059.001)
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4688
+| where NewProcessName has_any ("powershell.exe", "pwsh.exe")
+| where CommandLine has_any ("-enc", "-EncodedCommand", "FromBase64String")
+| extend EncodedPart = extract(@"(?i)-e(?:nc|ncodedcommand)?\s+([A-Za-z0-9+/=]{16,})", 1, CommandLine)
+| extend Decoded = replace_regex(base64_decode_tostring(EncodedPart), @"\x00", "")
+| project TimeGenerated, Computer, Account, CommandLine, Decoded, ParentProcessName
+
+// Q11 - New accounts and admin group changes (T1136.001 / T1098)
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID in (4720, 4732)
+| project TimeGenerated, Computer, EventID, Activity, SubjectAccount, TargetAccount, MemberName, MemberSid
+
+// Q12 - Scheduled task creation with task name (T1053.005)
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4698
+| extend TaskName = extract(@"<Data Name=""TaskName"">([^<]+)<", 1, EventData)
+| project TimeGenerated, Computer, SubjectAccount, TaskName
+
+// Q13 - Discovery burst: several recon tools by one account in 10 minutes
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4688
+| extend Proc = tolower(tostring(split(NewProcessName, "\\")[-1]))
+| where Proc in ("whoami.exe", "net.exe", "net1.exe", "ipconfig.exe", "systeminfo.exe", "nltest.exe", "quser.exe")
+| summarize Tools = make_set(Proc), ToolCount = dcount(Proc) by Account, Computer, bin(TimeGenerated, 10m)
+| where ToolCount >= 4
+
+// Q14 - Access to the patient-data honeyfile (T1005)
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4663
+| where ObjectName has "Patient_Records_Export"
+| project TimeGenerated, Computer, Account, ObjectName, ProcessName, AccessList
+
+// Q15 - Investigation timeline for one user / host around an alert
+let suspectUser = "nurse.jones";
+let suspectHost = "NURSE-WS01";
+let alertTime = now(-1h);   // replace with the alert time, e.g. datetime(2026-12-03 14:05)
+SecurityEvent
+| where TimeGenerated between ((alertTime - 1h) .. (alertTime + 1h))
+| where Computer has suspectHost or Account has suspectUser or TargetAccount has suspectUser
+| project TimeGenerated, EventID, Activity, Account, TargetAccount, NewProcessName, CommandLine, ObjectName
+| sort by TimeGenerated asc
+
+
+// ---------------------------------------------------------------------
+// PART C - DASHBOARD / AGGREGATION (Queries 16-20)
+// ---------------------------------------------------------------------
+
+// Q16 - Incidents by severity (latest state of each incident)
+SecurityIncident
+| where TimeGenerated > ago(30d)
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| summarize Incidents = count() by Severity
+| render piechart
+
+// Q17 - Alerts by MITRE tactic
+SecurityAlert
+| where TimeGenerated > ago(30d)
+| mv-expand Tactic = split(Tactics, ",")
+| summarize Alerts = count() by Tactic = trim(" ", tostring(Tactic))
+| sort by Alerts desc
+| render barchart
+
+// Q18 - Top machines by security-relevant events
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID in (4625, 4688, 4698, 4720, 4732, 4663, 4719)
+| summarize Events = count() by Computer
+| top 10 by Events
+
+// Q19 - Top accounts: failed logons and privileged changes
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| summarize FailedLogons = countif(EventID == 4625),
+            AccountChanges = countif(EventID in (4720, 4732)),
+            TasksCreated = countif(EventID == 4698)
+    by Account
+| where FailedLogons + AccountChanges + TasksCreated > 0
+| sort by FailedLogons desc
+
+// Q20 - Export for the Python analyzer (Export > CSV as security_events.csv)
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID in (4624, 4625, 4688, 4698, 4720, 4732, 4663, 4719)
+| project TimeGenerated, Computer, Account, EventID, Activity, IpAddress, NewProcessName, CommandLine, ObjectName
