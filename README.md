@@ -6,7 +6,7 @@ for a fictional hospital (St. Aurelia General Hospital). Synthetic data and safe
 - Objective: detect and investigate attacks that threaten patient data on a simulated clinical workstation
 - Scope: one Azure lab workspace, one Windows VM (NURSE-WS01), synthetic datasets
 - Tools: Azure, Log Analytics, Microsoft Sentinel, KQL, MITRE ATT&CK Navigator, Python
-- Student: <your name>    Start date: <date>
+- Student: <Yadhu>    Start date: <12/10/2026>
 
 ## Contents
 - `simulation/Invoke-HospitalAttackSim.ps1` safe attack-behaviour simulation (run on the lab VM only)
