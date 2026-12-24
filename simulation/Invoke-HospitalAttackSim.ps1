@@ -59,48 +59,57 @@ Write-Host "`n=== St. Aurelia SOC lab simulation on $env:COMPUTERNAME - $(Get-Da
 
 # ---------- Setup: lab user with a random password known only to this script run ----------
 $LabPw = New-LabPassword
+# New-LocalUser is used instead of "net user": net user asks an interactive Y/N question
+# for passwords longer than 14 characters, which hangs non-interactive runs (e.g. Azure Run Command).
+$LabSecure = ConvertTo-SecureString $LabPw -AsPlainText -Force
 if (-not (Get-LocalUser -Name $LabUser -ErrorAction SilentlyContinue)) {
-    net user $LabUser $LabPw /add /comment:"SOC lab test user - ward nurse" | Out-Null
+    New-LocalUser -Name $LabUser -Password $LabSecure -Description "SOC lab test user - ward nurse" | Out-Null
 } else {
-    net user $LabUser $LabPw | Out-Null
+    Set-LocalUser -Name $LabUser -Password $LabSecure
 }
 
 # ---------- 1. Brute force then success ----------
 # 8 failures stays below the default Windows lockout threshold of 10.
 Write-Stage 1 'Brute force: 8 wrong passwords, then the correct one (T1110)'
-net use \\127.0.0.1\IPC$ /delete /y 2>$null | Out-Null
+# "net use" asks for the password again after a failure, which would hang a non-interactive run.
+# Input is redirected from NUL and each attempt has a 10-second timeout.
+function Invoke-NetUse([string]$NetArgs) {
+    $p = Start-Process -FilePath cmd.exe -ArgumentList "/c net use $NetArgs < NUL > NUL 2>&1" -WindowStyle Hidden -PassThru
+    if (-not $p.WaitForExit(10000)) { $p.Kill() }
+}
+Invoke-NetUse '\\127.0.0.1\IPC$ /delete /y'
 for ($i = 1; $i -le 8; $i++) {
-    net use \\127.0.0.1\IPC$ /user:"$env:COMPUTERNAME\$LabUser" "WrongPassword$i!" 2>$null | Out-Null
+    Invoke-NetUse "\\127.0.0.1\IPC$ /user:$env:COMPUTERNAME\$LabUser WrongPassword$i"
     Start-Sleep -Milliseconds 700
 }
-net use \\127.0.0.1\IPC$ /user:"$env:COMPUTERNAME\$LabUser" $LabPw 2>$null | Out-Null
-net use \\127.0.0.1\IPC$ /delete /y 2>$null | Out-Null
+Invoke-NetUse "\\127.0.0.1\IPC$ /user:$env:COMPUTERNAME\$LabUser $LabPw"
+Invoke-NetUse '\\127.0.0.1\IPC$ /delete /y'
 
 # ---------- 2. Discovery ----------
 Write-Stage 2 'Discovery commands (T1087 / T1082)'
-whoami /all              | Out-Null
-net user                 | Out-Null
-net localgroup administrators | Out-Null
-ipconfig /all            | Out-Null
-systeminfo               | Out-Null
+$null | whoami /all     | Out-Null
+$null | net user       | Out-Null
+$null | net localgroup administrators | Out-Null
+$null | ipconfig /all  | Out-Null
+$null | systeminfo     | Out-Null
 
 # ---------- 3. Encoded PowerShell (harmless) ----------
 Write-Stage 3 'Encoded PowerShell printing a harmless message (T1059.001)'
 $benign  = "Write-Output 'St Aurelia SOC lab - benign encoded command test'"
 $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($benign))
-powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand $encoded
+$null | powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $encoded
 
 # ---------- 4. New local admin ----------
 Write-Stage 4 "New local account '$TempAdmin' added to Administrators (T1136.001 / T1098)"
-$AdminPw = New-LabPassword
+$AdminSecure = ConvertTo-SecureString (New-LabPassword) -AsPlainText -Force
 if (-not (Get-LocalUser -Name $TempAdmin -ErrorAction SilentlyContinue)) {
-    net user $TempAdmin $AdminPw /add | Out-Null
+    New-LocalUser -Name $TempAdmin -Password $AdminSecure | Out-Null
 }
-net localgroup Administrators $TempAdmin /add 2>$null | Out-Null
+Add-LocalGroupMember -Group Administrators -Member $TempAdmin -ErrorAction SilentlyContinue
 
 # ---------- 5. Scheduled task ----------
 Write-Stage 5 "Scheduled task '$TaskName' (T1053.005)"
-schtasks /create /tn $TaskName /tr "cmd.exe /c echo lab-test > C:\Windows\Temp\ehr_backup_test.txt" /sc daily /st 23:59 /f | Out-Null
+$null | schtasks /create /tn $TaskName /tr "cmd.exe /c echo lab-test > C:\Windows\Temp\ehr_backup_test.txt" /sc daily /st 23:59 /ru SYSTEM /f | Out-Null
 
 # ---------- 6. Honeyfile with FICTIONAL patients ----------
 Write-Stage 6 'Reading the patient-data honeyfile (T1005)'
@@ -124,6 +133,7 @@ Remove-Item "$env:TEMP\export_copy.csv" -Force
 # ---------- 7. Ransomware-like mass rename (dummy files only) ----------
 Write-Stage 7 'Mass rename of 40 dummy files to .locked (T1486 simulated)'
 New-Item -ItemType Directory -Path $RansomDir -Force | Out-Null
+Remove-Item (Join-Path $RansomDir '*') -Force -ErrorAction SilentlyContinue   # allow re-runs
 $dacl  = Get-Acl -Path $RansomDir -Audit
 $drule = New-Object System.Security.AccessControl.FileSystemAuditRule('Everyone', 'Delete, WriteData, CreateFiles', 'ContainerInherit, ObjectInherit', 'None', 'Success')
 $dacl.AddAuditRule($drule)
@@ -134,9 +144,9 @@ Get-ChildItem $RansomDir -Filter *.txt | ForEach-Object { Rename-Item $_.FullNam
 
 # ---------- 8. Audit policy tampering ----------
 Write-Stage 8 'Audit policy disabled then restored (T1562.002)'
-auditpol /set /subcategory:"Logon" /failure:disable | Out-Null
+$null | auditpol /set /subcategory:"Logon" /failure:disable | Out-Null
 Start-Sleep -Seconds 2
-auditpol /set /subcategory:"Logon" /success:enable /failure:enable | Out-Null
+$null | auditpol /set /subcategory:"Logon" /success:enable /failure:enable | Out-Null
 
 Write-Host "`nSimulation finished at $(Get-Date -Format s). Events reach Sentinel in about 5-15 minutes." -ForegroundColor Green
 Write-Host "Run '.\Invoke-HospitalAttackSim.ps1 -Cleanup' when you have finished testing." -ForegroundColor Green
