@@ -42,13 +42,32 @@ HASH_TYPE = {32: "MD5", 40: "SHA1", 64: "SHA256"}
 
 
 def parse_time(value):
-    value = value.strip().replace("Z", "")
-    for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M:%S.%f", "%Y-%m-%d %H:%M:%S", "%m/%d/%Y, %I:%M:%S.%f %p"):
+    """Accept the date formats produced by Sentinel Logs, Defender Advanced hunting and Excel."""
+    value = str(value or "").strip().strip('"').replace("Z", "").replace(" UTC", "")
+    if not value:
+        return None
+    # trim fractional seconds to 6 digits (Sentinel exports 7, Python accepts max 6)
+    m = re.match(r"^(.*?\d{2}:\d{2}:\d{2})\.(\d+)(.*)$", value)
+    if m:
+        value = f"{m.group(1)}.{m.group(2)[:6]}{m.group(3)}"
+    formats = ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M:%S.%f", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M:%S.%f",
+               "%m/%d/%Y, %I:%M:%S.%f %p", "%m/%d/%Y, %I:%M:%S %p", "%m/%d/%Y %I:%M:%S %p", "%m/%d/%Y %H:%M:%S",
+               "%m/%d/%Y %H:%M", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%b %d, %Y %I:%M:%S %p",
+               "%b %d, %Y %I:%M:%S.%f %p", "%Y-%m-%d %H:%M")
+    for fmt in formats:
         try:
-            return datetime.strptime(value, fmt)
+            return datetime.strptime(value.strip(), fmt)
         except ValueError:
             continue
     return None
+
+
+def normalise_header(name):
+    """'TimeGenerated [UTC]' -> 'TimeGenerated', 'Timestamp' -> 'TimeGenerated', 'DeviceName' -> 'Computer'."""
+    name = re.sub(r"\s*\[.*?\]\s*", "", str(name)).strip().strip('"')
+    aliases = {"Timestamp": "TimeGenerated", "DeviceName": "Computer", "AccountName": "Account",
+               "ProcessCommandLine": "CommandLine", "FileName": "NewProcessName"}
+    return aliases.get(name, name)
 
 
 def is_valid_ip(text):
@@ -61,11 +80,26 @@ def is_valid_ip(text):
 
 def load_events(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+        sample = f.read(4096)
+        f.seek(0)
+        try:
+            dialect = csv.Sniffer().sniff(sample, delimiters=",;\t")
+        except csv.Error:
+            dialect = csv.excel
+        reader = csv.reader(f, dialect)
+        header = [normalise_header(h) for h in next(reader, [])]
+        rows = [dict(zip(header, r)) for r in reader if r]
+    valid = []
     for r in rows:
         r["_time"] = parse_time(r.get("TimeGenerated", ""))
-        r["EventID"] = str(r.get("EventID", "")).strip()
-    return [r for r in rows if r["_time"] is not None]
+        r["EventID"] = str(r.get("EventID", "")).strip().split(".")[0]
+        if r["_time"] is not None:
+            valid.append(r)
+    if not valid:
+        first = rows[0].get("TimeGenerated", "<missing>") if rows else "<file has no data rows>"
+        print(f"Columns found : {header}")
+        print(f"First time value: {first!r}")
+    return valid
 
 
 def extract_iocs(rows):
