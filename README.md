@@ -1,4 +1,4 @@
-# Mini Security Operations Centre for a Hospital (Project 1)
+# Mini Security Operations Centre for a Hospital
 
 Microsoft Sentinel + Windows Security Events (Azure Monitor Agent) + KQL + MITRE ATT&CK,
 for a fictional hospital (St. Aurelia General Hospital). Synthetic data and safe simulations only.
