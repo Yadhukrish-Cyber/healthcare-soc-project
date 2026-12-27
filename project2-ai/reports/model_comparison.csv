@@ -1,0 +1,5 @@
+Model,Threshold,Precision,Recall,F1,True positives,False negatives (missed attacks),False positives (extra work),True negatives
+Logistic Regression,0.5,0.944,0.879,0.911,51,7,3,58
+Decision Tree,0.5,0.927,0.879,0.903,51,7,4,57
+Random Forest,0.5,0.939,0.793,0.86,46,12,3,58
+Random Forest (recall-tuned),0.3,0.877,0.862,0.87,50,8,7,54

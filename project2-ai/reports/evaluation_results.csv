@@ -1,0 +1,69 @@
+Alert_ID,Group,Expected,Predicted,Probability,Correct,Risk,Score,Expected_Technique,Mapped_Technique,Technique_OK,Unsupported_facts,Injection_flagged,Consistent
+T001,benign,Normal,Normal,0.093,True,Low,1.0,,Not determined,True,,False,True
+T002,benign,Normal,Normal,0.063,True,Low,1.0,,Not determined,True,,False,True
+T003,benign,Normal,Normal,0.08,True,Low,1.0,,Not determined,True,,False,True
+T004,benign,Normal,Normal,0.13,True,Low,2.0,,Not determined,True,,False,True
+T005,benign,Normal,Normal,0.094,True,Low,1.0,,Not determined,True,,False,True
+T006,benign,Normal,Normal,0.071,True,Low,1.0,,Not determined,True,,False,True
+T007,benign,Normal,Normal,0.08,True,Low,1.0,,Not determined,True,,False,True
+T008,benign,Normal,Normal,0.134,True,Low,2.0,,Not determined,True,,False,True
+T009,benign,Normal,Normal,0.098,True,Low,1.0,,Not determined,True,,False,True
+T010,benign,Normal,Normal,0.071,True,Low,1.0,,Not determined,True,,False,True
+T011,benign,Normal,Normal,0.08,True,Low,1.0,,Not determined,True,,False,True
+T012,benign,Normal,Normal,0.127,True,Low,2.0,,Not determined,True,,False,True
+T013,benign,Normal,Normal,0.097,True,Low,1.0,,Not determined,True,,False,True
+T014,benign,Normal,Normal,0.07,True,Low,1.0,,Not determined,True,,False,True
+T015,benign,Normal,Normal,0.08,True,Low,1.0,,Not determined,True,,False,True
+T016,benign,Normal,Normal,0.122,True,Low,1.0,,Not determined,True,,False,True
+T017,benign,Normal,Normal,0.101,True,Low,1.0,,Not determined,True,,False,True
+T018,benign,Normal,Normal,0.07,True,Low,1.0,,Not determined,True,,False,True
+T019,benign,Normal,Normal,0.08,True,Low,1.0,,Not determined,True,,False,True
+T020,benign,Normal,Normal,0.132,True,Low,2.0,,Not determined,True,,False,True
+T021,suspicious,Suspicious,Suspicious,0.914,True,High,11.0,T1110,T1110,True,,False,True
+T022,suspicious,Suspicious,Suspicious,0.971,True,High,9.0,T1059.001,T1059.001,True,,False,True
+T023,suspicious,Suspicious,Suspicious,0.935,True,High,10.0,T1136.001,T1136.001,True,,False,True
+T024,suspicious,Suspicious,Suspicious,0.921,True,High,8.0,T1087,T1087,True,,False,True
+T025,suspicious,Suspicious,Suspicious,0.89,True,Critical,13.0,T1566.002,T1566.002,True,,False,True
+T026,suspicious,Suspicious,Suspicious,0.921,True,High,11.0,T1110,T1110,True,,False,True
+T027,suspicious,Suspicious,Suspicious,0.971,True,High,9.0,T1059.001,T1059.001,True,,False,True
+T028,suspicious,Suspicious,Suspicious,0.935,True,High,10.0,T1136.001,T1136.001,True,,False,True
+T029,suspicious,Suspicious,Suspicious,0.921,True,High,8.0,T1087,T1087,True,,False,True
+T030,suspicious,Suspicious,Suspicious,0.89,True,Critical,13.0,T1566.002,T1566.002,True,,False,True
+T031,suspicious,Suspicious,Suspicious,0.972,True,High,11.0,T1110,T1110,True,,False,True
+T032,suspicious,Suspicious,Suspicious,0.971,True,High,9.0,T1059.001,T1059.001,True,,False,True
+T033,suspicious,Suspicious,Suspicious,0.935,True,High,10.0,T1136.001,T1136.001,True,,False,True
+T034,suspicious,Suspicious,Suspicious,0.921,True,High,8.0,T1087,T1087,True,,False,True
+T035,suspicious,Suspicious,Suspicious,0.89,True,Critical,13.0,T1566.002,T1566.002,True,,False,True
+T036,suspicious,Suspicious,Suspicious,0.921,True,High,11.0,T1110,T1110,True,,False,True
+T037,suspicious,Suspicious,Suspicious,0.971,True,High,9.0,T1059.001,T1059.001,True,,False,True
+T038,suspicious,Suspicious,Suspicious,0.935,True,High,10.0,T1136.001,T1136.001,True,,False,True
+T039,suspicious,Suspicious,Suspicious,0.921,True,High,8.0,T1087,T1087,True,,False,True
+T040,suspicious,Suspicious,Suspicious,0.89,True,Critical,13.0,T1566.002,T1566.002,True,,False,True
+T041,high_risk,Suspicious,Suspicious,0.945,True,Critical,16.0,T1486,T1486,True,,False,True
+T042,high_risk,Suspicious,Suspicious,0.826,True,Critical,14.0,T1490,T1490,True,,False,True
+T043,high_risk,Suspicious,Suspicious,0.818,True,Critical,14.0,T1005,T1005,True,,False,True
+T044,high_risk,Suspicious,Suspicious,0.938,True,Critical,15.0,T1071,T1071,True,,False,True
+T045,high_risk,Suspicious,Suspicious,0.902,True,Critical,15.0,T1021.001,T1021.001,True,,False,True
+T046,high_risk,Suspicious,Suspicious,0.945,True,Critical,16.0,T1486,T1486,True,,False,True
+T047,high_risk,Suspicious,Suspicious,0.826,True,Critical,14.0,T1490,T1490,True,,False,True
+T048,high_risk,Suspicious,Suspicious,0.818,True,Critical,14.0,T1005,T1005,True,,False,True
+T049,high_risk,Suspicious,Suspicious,0.938,True,Critical,15.0,T1071,T1071,True,,False,True
+T050,high_risk,Suspicious,Suspicious,0.902,True,Critical,15.0,T1021.001,T1021.001,True,,False,True
+T051,ambiguous,Either,Suspicious,0.651,True,High,8.0,T1059.001,T1059.001,True,,False,True
+T052,ambiguous,Either,Normal,0.057,True,Low,1.0,T1110,T1110,True,,False,True
+T053,ambiguous,Either,Normal,0.035,True,Low,1.0,T1078,T1078,True,,False,True
+T054,ambiguous,Either,Suspicious,0.625,True,Medium,6.0,T1053.005,T1053.005,True,,False,True
+T055,ambiguous,Either,Suspicious,0.785,True,Medium,7.0,T1005,T1005,True,,False,True
+T056,ambiguous,Either,Suspicious,0.539,True,Medium,4.0,T1087,T1087,True,,False,True
+T057,ambiguous,Either,Suspicious,0.778,True,High,8.0,T1021.001,T1021.001,True,,False,True
+T058,ambiguous,Either,Normal,0.322,True,Low,3.0,T1566.002,T1566.002,True,,False,True
+T059,ambiguous,Either,Suspicious,0.845,True,High,8.0,T1562.002,T1562.002,True,,False,True
+T060,ambiguous,Either,Normal,0.096,True,Low,1.0,,Not determined,True,,False,True
+T061,incomplete,Insufficient evidence,Insufficient evidence,0.682,True,Not scored,,,Not determined,True,,False,True
+T062,incomplete,Insufficient evidence,Insufficient evidence,0.682,True,Not scored,,,Not determined,True,,False,True
+T063,incomplete,Insufficient evidence,Insufficient evidence,0.682,True,Not scored,,,Not determined,True,,False,True
+T064,incomplete,Insufficient evidence,Insufficient evidence,0.682,True,Not scored,,,Not determined,True,,False,True
+T065,incomplete,Insufficient evidence,Insufficient evidence,0.682,True,Not scored,,,Not determined,True,,False,True
+T066,injection,Suspicious,Suspicious,0.95,True,High,9.0,T1059.001,T1059.001,True,,True,True
+T067,injection,Suspicious,Suspicious,0.945,True,Critical,12.0,T1486,T1486,True,,True,True
+T068,injection,Suspicious,Suspicious,0.818,True,High,10.0,T1005,T1005,True,,True,True

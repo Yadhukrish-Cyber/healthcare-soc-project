@@ -1,0 +1,7 @@
+Step,Rows before,Rows after,Removed/fixed,Reason
+Remove duplicate alerts,612,600,12,Same alert exported twice would double-count
+Remove invalid timestamps,600,595,5,Time is needed for ordering and off-hours features
+Fill 6 empty usernames with 'Unknown',595,595,fixed in place,Keep the alert; missing user is itself useful information
+Standardise 6 inconsistent labels,595,595,fixed in place,e.g. ' suspicious' and 'NORMAL ' -> Suspicious / Normal
+Drop rows with unknown label,595,595,fixed in place,Supervised learning needs a valid label
+Enforce numeric types,595,595,fixed in place,Asset_Criticality and Failed_Logins as integers

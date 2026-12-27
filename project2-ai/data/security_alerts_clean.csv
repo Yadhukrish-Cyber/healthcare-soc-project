@@ -1,0 +1,596 @@
+Alert_ID,Timestamp,Username,Hostname,Source_IP,Destination_IP,Event_Type,Process,Command,Severity,Description,MITRE_Technique,Asset_Criticality,Failed_Logins,Label
+A0351,2026-11-01 00:12:17,dr.patel,PACS-SRV01,10.20.3.184,10.20.0.13,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0494,2026-11-01 01:21:29,it.admin,EHR-SRV01,10.20.1.143,10.20.0.29,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,4,0,Normal
+A0495,2026-11-01 03:20:12,it.admin,BILLING-SRV01,10.20.3.80,10.20.0.22,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0249,2026-11-01 03:33:43,dr.nguyen,ADMIN-WS01,10.20.1.12,10.20.0.27,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0588,2026-11-01 07:12:06,dr.patel,EHR-SRV01,10.20.1.130,10.20.0.8,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,4,0,Suspicious
+A0292,2026-11-01 08:21:10,it.admin,RADIOLOGY-WS01,10.20.2.197,10.20.0.7,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0056,2026-11-01 08:27:23,lab.tech01,EHR-SRV01,10.20.4.55,10.20.0.28,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0176,2026-11-01 09:26:41,dr.patel,ADMIN-WS01,10.20.2.203,10.20.0.14,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0260,2026-11-01 09:31:22,lab.tech01,KIOSK-ED01,10.20.3.52,10.20.0.16,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,1,0,Suspicious
+A0110,2026-11-01 11:58:21,billing.officer,NURSE-WS02,10.20.1.56,10.20.0.9,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0508,2026-11-01 12:07:55,radiographer01,NURSE-WS01,10.20.2.120,10.20.0.27,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0206,2026-11-01 15:18:01,dr.nguyen,KIOSK-ED01,10.20.4.216,10.20.0.10,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,1,0,Normal
+A0216,2026-11-01 16:38:50,dr.nguyen,NURSE-WS02,10.20.4.13,10.20.0.14,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0526,2026-11-01 17:28:22,reception01,PACS-SRV01,10.20.3.74,10.20.0.11,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Suspicious
+A0031,2026-11-01 18:57:09,billing.officer,KIOSK-ED01,10.20.1.104,10.20.0.23,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,1,0,Normal
+A0584,2026-11-01 19:31:26,nurse.kim,NURSE-WS02,10.20.2.36,10.20.0.11,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0337,2026-11-01 19:47:36,reception01,BILLING-SRV01,10.20.3.142,10.20.0.21,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0101,2026-11-01 21:33:07,reception01,PACS-SRV01,10.20.4.124,10.20.0.29,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,4,1,Normal
+A0361,2026-11-02 05:32:05,svc.backup,EHR-SRV01,10.20.1.52,10.20.0.29,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0020,2026-11-02 08:15:12,it.admin,PACS-SRV01,10.20.4.45,10.20.0.18,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0527,2026-11-02 10:38:40,reception01,PACS-SRV01,10.20.1.32,10.20.0.24,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0562,2026-11-02 14:32:33,svc.backup,PACS-SRV01,10.20.4.191,10.20.0.22,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0132,2026-11-02 15:59:06,it.admin,KIOSK-ED01,10.20.3.31,10.20.0.29,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,1,42,Suspicious
+A0304,2026-11-02 16:38:43,dr.patel,RADIOLOGY-WS01,10.20.1.111,10.20.0.15,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0069,2026-11-02 18:52:36,billing.officer,NURSE-WS01,10.20.4.41,10.20.0.19,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0032,2026-11-02 19:55:02,it.admin,NURSE-WS02,10.20.2.184,10.20.0.12,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0284,2026-11-02 23:30:00,svc.backup,EHR-SRV01,10.20.3.167,10.20.0.11,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0431,2026-11-03 00:03:22,svc.backup,LIS-SRV01,10.20.1.42,10.20.0.20,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0229,2026-11-03 01:01:54,svc.backup,EHR-SRV01,10.20.3.175,10.20.0.8,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0134,2026-11-03 01:53:45,it.admin,EHR-SRV01,10.20.2.45,10.20.0.6,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0473,2026-11-03 02:45:46,svc.backup,EHR-SRV01,10.20.1.33,10.20.0.8,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0214,2026-11-03 02:47:24,svc.backup,EHR-SRV01,10.20.3.102,10.20.0.8,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0535,2026-11-03 04:41:12,billing.officer,PACS-SRV01,10.20.4.179,10.20.0.11,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0297,2026-11-03 05:56:24,Unknown,NURSE-WS02,203.0.113.45,10.20.0.13,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,24,Suspicious
+A0030,2026-11-03 07:00:21,billing.officer,LIS-SRV01,10.20.3.51,10.20.0.28,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,45,Suspicious
+A0276,2026-11-03 12:07:02,billing.officer,ADMIN-WS01,198.51.100.150,198.51.100.150,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0447,2026-11-03 12:22:56,Unknown,EHR-SRV01,10.20.4.40,10.20.0.29,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0072,2026-11-03 12:42:06,it.admin,LIS-SRV01,10.20.3.115,10.20.0.27,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,3,0,Normal
+A0491,2026-11-03 14:53:19,it.admin,BILLING-SRV01,10.20.3.54,10.20.0.8,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,3,0,Normal
+A0099,2026-11-03 16:13:52,dr.patel,BILLING-SRV01,198.51.100.23,10.20.0.30,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,3,0,Suspicious
+A0042,2026-11-03 17:19:14,reception01,BILLING-SRV01,203.0.113.45,10.20.0.12,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,3,0,Suspicious
+A0564,2026-11-03 18:09:31,billing.officer,LIS-SRV01,10.20.2.143,10.20.0.25,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Suspicious
+A0474,2026-11-03 19:32:39,it.admin,LIS-SRV01,10.20.4.150,10.20.0.17,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,3,0,Suspicious
+A0015,2026-11-03 19:34:49,svc.backup,LIS-SRV01,198.51.100.150,10.20.0.22,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,3,0,Suspicious
+A0068,2026-11-03 19:50:40,nurse.jones,BILLING-SRV01,10.20.2.175,10.20.0.9,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0265,2026-11-03 19:54:19,lab.tech01,NURSE-WS02,198.51.100.150,203.0.113.45,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0541,2026-11-03 21:20:07,dr.patel,EHR-SRV01,10.20.2.92,10.20.0.30,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0065,2026-11-03 21:38:38,it.admin,EHR-SRV01,10.20.2.208,10.20.0.21,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0128,2026-11-03 23:49:34,svc.backup,EHR-SRV01,10.20.1.179,10.20.0.15,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0466,2026-11-03 23:54:38,nurse.jones,ADMIN-WS01,10.20.3.57,10.20.0.17,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0012,2026-11-04 00:46:56,svc.backup,EHR-SRV01,10.20.3.138,10.20.0.29,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0136,2026-11-04 01:03:15,it.admin,RADIOLOGY-WS01,10.20.4.26,10.20.0.8,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0076,2026-11-04 04:32:45,nurse.jones,NURSE-WS01,10.20.4.130,10.20.0.12,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,34,Suspicious
+A0062,2026-11-04 05:11:19,svc.backup,PACS-SRV01,10.20.2.80,10.20.0.6,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0037,2026-11-04 05:27:38,billing.officer,KIOSK-ED01,198.51.100.23,10.20.0.13,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,1,10,Normal
+A0583,2026-11-04 05:55:20,radiographer01,NURSE-WS01,203.0.113.77,10.20.0.8,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,19,Suspicious
+A0560,2026-11-04 07:23:23,nurse.jones,PACS-SRV01,10.20.1.153,10.20.0.27,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0300,2026-11-04 09:13:51,billing.officer,BILLING-SRV01,198.51.100.150,10.20.0.7,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,3,0,Suspicious
+A0445,2026-11-04 09:16:23,reception01,BILLING-SRV01,10.20.2.75,10.20.0.30,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0029,2026-11-04 09:17:18,lab.tech01,BILLING-SRV01,10.20.2.185,203.0.113.77,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,3,0,Suspicious
+A0117,2026-11-04 09:51:39,nurse.kim,EHR-SRV01,10.20.3.32,10.20.0.18,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0334,2026-11-04 11:53:24,nurse.jones,EHR-SRV01,10.20.4.176,10.20.0.30,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0228,2026-11-04 12:19:21,it.admin,ADMIN-WS01,10.20.4.99,10.20.0.20,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,2,0,Suspicious
+A0392,2026-11-04 12:51:35,dr.nguyen,EHR-SRV01,10.20.2.109,10.20.0.25,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,4,1,Suspicious
+A0524,2026-11-04 13:39:58,reception01,NURSE-WS01,203.0.113.77,10.20.0.30,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Suspicious
+A0593,2026-11-04 14:48:23,it.admin,NURSE-WS01,10.20.1.31,10.20.0.15,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0538,2026-11-04 15:29:43,dr.nguyen,KIOSK-ED01,10.20.2.199,10.20.0.23,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,1,Normal
+A0081,2026-11-04 18:09:26,it.admin,LIS-SRV01,10.20.1.130,10.20.0.30,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,3,0,Normal
+A0543,2026-11-04 21:49:10,nurse.jones,EHR-SRV01,198.51.100.150,10.20.0.7,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Normal
+A0173,2026-11-04 21:52:22,dr.nguyen,LIS-SRV01,10.20.3.20,10.20.0.14,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0247,2026-11-04 22:00:27,lab.tech01,BILLING-SRV01,10.20.2.176,10.20.0.14,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,3,0,Suspicious
+A0597,2026-11-04 22:17:48,svc.backup,EHR-SRV01,10.20.3.203,10.20.0.30,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0341,2026-11-04 23:00:52,it.admin,PACS-SRV01,10.20.3.140,10.20.0.22,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0572,2026-11-05 00:25:39,nurse.kim,BILLING-SRV01,10.20.1.93,10.20.0.6,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0205,2026-11-05 02:00:13,dr.patel,EHR-SRV01,198.51.100.150,10.20.0.26,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0461,2026-11-05 02:05:46,it.admin,RADIOLOGY-WS01,10.20.2.116,10.20.0.12,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0510,2026-11-05 02:08:00,svc.backup,EHR-SRV01,10.20.1.175,10.20.0.5,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0587,2026-11-05 03:19:08,dr.nguyen,PACS-SRV01,203.0.113.45,10.20.0.18,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0133,2026-11-05 03:52:28,nurse.kim,NURSE-WS02,10.20.4.23,10.20.0.17,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,2,0,Suspicious
+A0023,2026-11-05 07:37:47,reception01,KIOSK-ED01,10.20.1.201,10.20.0.15,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,2,Suspicious
+A0315,2026-11-05 07:51:54,it.admin,RADIOLOGY-WS01,10.20.3.184,10.20.0.9,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,2,0,Normal
+A0111,2026-11-05 08:47:33,lab.tech01,BILLING-SRV01,198.51.100.150,10.20.0.15,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,3,0,Suspicious
+A0596,2026-11-05 08:47:59,reception01,PACS-SRV01,10.20.1.103,10.20.0.11,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0383,2026-11-05 09:33:25,it.admin,EHR-SRV01,10.20.3.31,10.20.0.11,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0047,2026-11-05 09:45:13,billing.officer,PACS-SRV01,10.20.4.114,10.20.0.15,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,4,1,Normal
+A0576,2026-11-05 15:21:04,lab.tech01,RADIOLOGY-WS01,10.20.1.11,10.20.0.18,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0497,2026-11-05 16:15:10,nurse.jones,PACS-SRV01,203.0.113.77,10.20.0.22,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0196,2026-11-05 23:30:15,svc.backup,EHR-SRV01,10.20.2.86,10.20.0.27,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0009,2026-11-05 23:34:16,svc.backup,EHR-SRV01,10.20.4.159,10.20.0.17,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0204,2026-11-05 23:41:03,dr.patel,KIOSK-ED01,203.0.113.45,10.20.0.26,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,1,0,Normal
+A0529,2026-11-06 00:24:24,lab.tech01,EHR-SRV01,203.0.113.45,10.20.0.13,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0231,2026-11-06 00:47:39,nurse.kim,BILLING-SRV01,10.20.4.109,10.20.0.5,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,27,Suspicious
+A0549,2026-11-06 01:04:57,billing.officer,EHR-SRV01,198.51.100.150,10.20.0.23,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0355,2026-11-06 02:47:32,lab.tech01,EHR-SRV01,203.0.113.45,10.20.0.18,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0181,2026-11-06 03:00:16,radiographer01,EHR-SRV01,198.51.100.150,10.20.0.29,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0415,2026-11-06 03:42:16,dr.nguyen,PACS-SRV01,10.20.2.52,10.20.0.17,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,4,2,Normal
+A0287,2026-11-06 05:14:42,dr.patel,LIS-SRV01,203.0.113.77,10.20.0.9,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,3,0,Suspicious
+A0356,2026-11-06 05:29:45,reception01,LIS-SRV01,10.20.1.49,10.20.0.15,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0084,2026-11-06 07:20:50,svc.backup,EHR-SRV01,203.0.113.77,10.20.0.18,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0384,2026-11-06 09:50:37,it.admin,LIS-SRV01,10.20.3.52,10.20.0.28,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,1,Normal
+A0402,2026-11-06 10:31:47,nurse.kim,BILLING-SRV01,198.51.100.23,10.20.0.13,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,3,0,Suspicious
+A0277,2026-11-06 11:17:28,it.admin,LIS-SRV01,10.20.1.167,10.20.0.24,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,3,0,Normal
+A0178,2026-11-06 11:56:02,svc.backup,EHR-SRV01,203.0.113.45,10.20.0.15,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0468,2026-11-06 16:31:44,reception01,NURSE-WS02,10.20.2.119,10.20.0.17,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0472,2026-11-06 18:34:08,nurse.kim,RADIOLOGY-WS01,10.20.4.16,10.20.0.10,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0577,2026-11-06 19:58:08,dr.patel,BILLING-SRV01,10.20.2.107,10.20.0.14,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0034,2026-11-06 21:51:42,it.admin,BILLING-SRV01,203.0.113.45,10.20.0.17,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,3,0,Suspicious
+A0238,2026-11-06 22:35:32,radiographer01,EHR-SRV01,203.0.113.45,10.20.0.13,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0048,2026-11-07 00:54:56,billing.officer,EHR-SRV01,10.20.3.86,10.20.0.29,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0275,2026-11-07 01:37:37,it.admin,NURSE-WS01,10.20.1.15,10.20.0.7,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,2,0,Suspicious
+A0381,2026-11-07 01:42:14,it.admin,RADIOLOGY-WS01,10.20.3.194,10.20.0.8,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0273,2026-11-07 01:45:15,nurse.jones,EHR-SRV01,203.0.113.45,10.20.0.26,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0326,2026-11-07 02:07:23,dr.patel,EHR-SRV01,203.0.113.77,10.20.0.29,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0077,2026-11-07 02:55:04,dr.patel,NURSE-WS01,10.20.4.97,10.20.0.30,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Suspicious
+A0035,2026-11-07 04:52:50,dr.nguyen,BILLING-SRV01,198.51.100.23,10.20.0.17,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,3,0,Suspicious
+A0141,2026-11-07 07:20:59,dr.patel,NURSE-WS01,10.20.4.218,10.20.0.22,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0467,2026-11-07 07:59:17,nurse.kim,RADIOLOGY-WS01,10.20.2.200,10.20.0.26,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0271,2026-11-07 08:09:06,svc.backup,LIS-SRV01,10.20.4.129,10.20.0.15,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0022,2026-11-07 09:24:00,svc.backup,EHR-SRV01,198.51.100.150,10.20.0.14,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0169,2026-11-07 09:26:44,it.admin,BILLING-SRV01,10.20.4.138,10.20.0.29,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0328,2026-11-07 11:26:42,billing.officer,PACS-SRV01,10.20.3.169,10.20.0.24,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0382,2026-11-07 13:01:15,dr.patel,EHR-SRV01,198.51.100.23,10.20.0.9,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,4,46,Suspicious
+A0051,2026-11-07 13:17:48,it.admin,RADIOLOGY-WS01,10.20.3.30,10.20.0.20,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Suspicious
+A0098,2026-11-07 14:05:42,nurse.jones,BILLING-SRV01,10.20.1.22,10.20.0.30,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,3,0,Suspicious
+A0440,2026-11-07 17:11:35,it.admin,KIOSK-ED01,10.20.4.201,10.20.0.8,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,1,0,Normal
+A0296,2026-11-07 17:18:05,it.admin,ADMIN-WS01,10.20.1.88,10.20.0.30,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0349,2026-11-07 17:22:58,radiographer01,LIS-SRV01,10.20.2.138,10.20.0.22,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,1,Normal
+A0016,2026-11-07 18:12:45,it.admin,NURSE-WS01,203.0.113.77,10.20.0.19,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0254,2026-11-07 18:25:18,it.admin,EHR-SRV01,10.20.2.136,10.20.0.17,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,4,0,Normal
+A0575,2026-11-07 21:51:28,nurse.jones,NURSE-WS01,198.51.100.150,10.20.0.28,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,2,0,Suspicious
+A0352,2026-11-07 22:06:39,lab.tech01,KIOSK-ED01,10.20.4.70,10.20.0.21,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,1,0,Suspicious
+A0294,2026-11-07 23:46:59,dr.nguyen,EHR-SRV01,10.20.3.179,10.20.0.14,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0385,2026-11-08 00:12:33,reception01,EHR-SRV01,10.20.2.165,10.20.0.8,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0067,2026-11-08 00:26:28,lab.tech01,ADMIN-WS01,10.20.3.18,10.20.0.12,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0417,2026-11-08 02:08:33,svc.backup,EHR-SRV01,10.20.2.17,10.20.0.6,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0002,2026-11-08 03:45:41,it.admin,KIOSK-ED01,10.20.4.66,10.20.0.19,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,1,0,Normal
+A0561,2026-11-08 03:48:47,billing.officer,BILLING-SRV01,10.20.3.100,10.20.0.13,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0500,2026-11-08 04:58:23,radiographer01,RADIOLOGY-WS01,203.0.113.77,10.20.0.30,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0545,2026-11-08 07:38:11,billing.officer,ADMIN-WS01,10.20.1.170,10.20.0.30,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0263,2026-11-08 09:11:59,radiographer01,EHR-SRV01,10.20.4.67,10.20.0.15,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0019,2026-11-08 10:06:06,dr.patel,EHR-SRV01,10.20.3.118,10.20.0.18,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0175,2026-11-08 10:40:14,dr.nguyen,EHR-SRV01,10.20.1.115,10.20.0.15,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0460,2026-11-08 11:51:03,lab.tech01,EHR-SRV01,10.20.4.218,10.20.0.5,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0207,2026-11-08 12:17:50,nurse.kim,RADIOLOGY-WS01,10.20.1.105,10.20.0.17,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0160,2026-11-08 12:59:36,it.admin,NURSE-WS02,198.51.100.23,10.20.0.20,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0259,2026-11-08 14:39:38,nurse.jones,EHR-SRV01,10.20.3.180,10.20.0.28,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0017,2026-11-08 16:35:14,nurse.kim,BILLING-SRV01,10.20.1.28,10.20.0.27,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,1,Normal
+A0515,2026-11-08 17:04:43,it.admin,KIOSK-ED01,10.20.3.166,10.20.0.6,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,1,0,Normal
+A0172,2026-11-08 19:18:45,lab.tech01,BILLING-SRV01,10.20.4.91,10.20.0.20,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,3,0,Suspicious
+A0270,2026-11-08 21:44:53,svc.backup,EHR-SRV01,10.20.3.91,10.20.0.19,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0478,2026-11-08 23:52:52,dr.patel,BILLING-SRV01,198.51.100.23,203.0.113.45,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,3,0,Suspicious
+A0552,2026-11-09 00:17:08,radiographer01,PACS-SRV01,10.20.4.127,10.20.0.18,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,4,1,Normal
+A0139,2026-11-09 01:22:15,radiographer01,PACS-SRV01,10.20.3.44,10.20.0.6,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,4,0,Suspicious
+A0520,2026-11-09 02:51:33,nurse.jones,EHR-SRV01,10.20.3.31,10.20.0.9,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0210,2026-11-09 04:57:34,reception01,EHR-SRV01,10.20.2.90,10.20.0.5,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0424,2026-11-09 05:01:09,nurse.jones,EHR-SRV01,10.20.1.57,10.20.0.8,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0104,2026-11-09 05:24:38,dr.nguyen,KIOSK-ED01,198.51.100.150,10.20.0.8,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,1,51,Suspicious
+A0390,2026-11-09 05:39:17,nurse.jones,EHR-SRV01,10.20.4.151,10.20.0.30,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0372,2026-11-09 05:56:30,reception01,EHR-SRV01,10.20.3.134,10.20.0.22,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0496,2026-11-09 07:39:35,radiographer01,KIOSK-ED01,10.20.1.62,10.20.0.22,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,2,Normal
+A0218,2026-11-09 08:23:16,dr.nguyen,PACS-SRV01,10.20.4.162,10.20.0.24,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0026,2026-11-09 11:29:20,dr.nguyen,PACS-SRV01,10.20.1.127,10.20.0.24,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0061,2026-11-09 12:07:47,lab.tech01,KIOSK-ED01,10.20.2.59,10.20.0.11,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,2,Normal
+A0092,2026-11-09 19:18:47,nurse.kim,NURSE-WS02,10.20.4.29,10.20.0.9,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Suspicious
+A0095,2026-11-10 00:02:19,it.admin,ADMIN-WS01,198.51.100.23,10.20.0.22,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,33,Suspicious
+A0505,2026-11-10 01:43:52,nurse.jones,RADIOLOGY-WS01,203.0.113.45,10.20.0.7,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0311,2026-11-10 03:54:14,dr.patel,BILLING-SRV01,10.20.2.78,10.20.0.25,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0420,2026-11-10 04:00:00,it.admin,KIOSK-ED01,10.20.2.98,10.20.0.14,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,1,0,Normal
+A0054,2026-11-10 04:36:43,nurse.kim,RADIOLOGY-WS01,10.20.4.193,10.20.0.11,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0314,2026-11-10 05:17:40,lab.tech01,NURSE-WS02,10.20.3.177,10.20.0.27,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0121,2026-11-10 05:32:04,lab.tech01,EHR-SRV01,198.51.100.150,10.20.0.6,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Normal
+A0486,2026-11-10 07:07:43,it.admin,NURSE-WS02,10.20.3.111,10.20.0.28,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,2,0,Normal
+A0220,2026-11-10 10:30:20,it.admin,LIS-SRV01,10.20.4.91,10.20.0.14,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,3,0,Normal
+A0476,2026-11-10 11:40:11,dr.patel,PACS-SRV01,10.20.2.10,10.20.0.24,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0401,2026-11-10 12:04:35,reception01,LIS-SRV01,10.20.4.90,10.20.0.16,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0126,2026-11-10 13:08:38,nurse.jones,PACS-SRV01,198.51.100.150,10.20.0.25,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0219,2026-11-10 16:24:51,reception01,NURSE-WS02,10.20.4.95,10.20.0.18,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0142,2026-11-10 17:21:17,it.admin,PACS-SRV01,10.20.3.121,10.20.0.17,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,4,0,Normal
+A0594,2026-11-10 17:53:28,it.admin,BILLING-SRV01,10.20.4.84,10.20.0.18,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,3,0,Normal
+A0208,2026-11-10 17:54:41,dr.patel,EHR-SRV01,198.51.100.150,10.20.0.17,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0316,2026-11-10 21:47:02,svc.backup,EHR-SRV01,10.20.2.97,10.20.0.28,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0462,2026-11-10 23:08:13,svc.backup,LIS-SRV01,10.20.2.45,10.20.0.14,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,3,0,Suspicious
+A0108,2026-11-10 23:13:09,radiographer01,ADMIN-WS01,203.0.113.45,10.20.0.16,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,17,Suspicious
+A0308,2026-11-10 23:56:36,it.admin,EHR-SRV01,198.51.100.23,10.20.0.6,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0464,2026-11-11 00:48:20,lab.tech01,EHR-SRV01,10.20.3.123,10.20.0.28,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0148,2026-11-11 01:01:47,lab.tech01,LIS-SRV01,10.20.4.153,10.20.0.8,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,55,Suspicious
+A0106,2026-11-11 02:43:59,radiographer01,ADMIN-WS01,203.0.113.45,10.20.0.7,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0289,2026-11-11 05:10:40,nurse.kim,PACS-SRV01,10.20.3.124,10.20.0.5,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,4,0,Suspicious
+A0450,2026-11-11 07:35:25,nurse.jones,NURSE-WS01,10.20.1.112,10.20.0.21,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0436,2026-11-11 08:33:42,nurse.kim,PACS-SRV01,10.20.1.43,10.20.0.10,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0058,2026-11-11 09:31:13,lab.tech01,NURSE-WS02,10.20.3.97,10.20.0.13,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0370,2026-11-11 10:06:18,it.admin,PACS-SRV01,10.20.2.91,10.20.0.20,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,4,0,Normal
+A0115,2026-11-11 13:11:08,radiographer01,RADIOLOGY-WS01,10.20.2.138,10.20.0.22,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0166,2026-11-11 13:39:47,dr.patel,NURSE-WS01,10.20.4.191,10.20.0.23,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0293,2026-11-11 14:45:01,dr.nguyen,RADIOLOGY-WS01,10.20.2.165,10.20.0.18,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,31,Suspicious
+A0167,2026-11-11 16:19:50,reception01,EHR-SRV01,10.20.3.177,10.20.0.30,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0414,2026-11-11 16:41:25,it.admin,NURSE-WS01,10.20.3.201,10.20.0.23,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0343,2026-11-11 19:18:35,it.admin,KIOSK-ED01,10.20.3.189,10.20.0.8,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,1,0,Suspicious
+A0542,2026-11-11 19:26:10,dr.patel,NURSE-WS02,10.20.2.122,10.20.0.12,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0159,2026-11-11 22:15:09,svc.backup,EHR-SRV01,10.20.1.22,10.20.0.14,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0143,2026-11-11 22:23:59,dr.nguyen,EHR-SRV01,10.20.3.215,10.20.0.7,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0246,2026-11-11 22:50:21,it.admin,EHR-SRV01,10.20.1.35,10.20.0.25,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,4,0,Normal
+A0290,2026-11-12 00:03:24,svc.backup,EHR-SRV01,10.20.4.197,10.20.0.18,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0330,2026-11-12 00:35:31,dr.nguyen,BILLING-SRV01,10.20.4.94,10.20.0.12,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Normal
+A0052,2026-11-12 00:48:01,nurse.jones,BILLING-SRV01,10.20.2.15,10.20.0.24,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,2,Normal
+A0592,2026-11-12 01:11:53,dr.nguyen,NURSE-WS02,10.20.4.64,10.20.0.21,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0253,2026-11-12 09:15:17,dr.patel,PACS-SRV01,203.0.113.77,10.20.0.29,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0387,2026-11-12 13:14:51,lab.tech01,ADMIN-WS01,10.20.4.99,203.0.113.45,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0598,2026-11-12 13:31:32,it.admin,NURSE-WS01,10.20.2.206,10.20.0.19,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0342,2026-11-12 14:21:35,nurse.kim,ADMIN-WS01,10.20.3.193,10.20.0.19,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,2,0,Suspicious
+A0310,2026-11-12 14:37:35,it.admin,NURSE-WS02,10.20.3.51,10.20.0.13,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0453,2026-11-12 14:39:09,nurse.jones,ADMIN-WS01,198.51.100.23,10.20.0.11,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,58,Suspicious
+A0286,2026-11-12 16:06:21,it.admin,NURSE-WS01,198.51.100.23,10.20.0.28,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0006,2026-11-12 18:59:43,it.admin,PACS-SRV01,10.20.2.146,10.20.0.28,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,4,0,Normal
+A0163,2026-11-12 21:03:36,it.admin,KIOSK-ED01,203.0.113.77,10.20.0.7,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,1,0,Suspicious
+A0380,2026-11-12 22:56:38,svc.backup,EHR-SRV01,10.20.2.122,10.20.0.10,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,4,0,Suspicious
+A0036,2026-11-12 23:21:01,lab.tech01,PACS-SRV01,10.20.3.55,10.20.0.23,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,4,12,Suspicious
+A0116,2026-11-13 00:29:58,billing.officer,PACS-SRV01,10.20.4.156,10.20.0.17,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0430,2026-11-13 00:37:50,nurse.jones,EHR-SRV01,10.20.2.105,10.20.0.29,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0360,2026-11-13 00:58:33,svc.backup,EHR-SRV01,10.20.3.141,10.20.0.30,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0366,2026-11-13 02:34:14,radiographer01,LIS-SRV01,10.20.3.172,10.20.0.9,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,3,0,Suspicious
+A0147,2026-11-13 02:43:28,radiographer01,NURSE-WS02,203.0.113.45,10.20.0.23,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0413,2026-11-13 02:55:10,nurse.kim,NURSE-WS02,10.20.4.28,10.20.0.7,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,30,Suspicious
+A0280,2026-11-13 03:01:57,svc.backup,EHR-SRV01,10.20.3.24,10.20.0.30,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0523,2026-11-13 04:09:33,svc.backup,RADIOLOGY-WS01,198.51.100.150,10.20.0.17,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0600,2026-11-13 04:39:39,it.admin,PACS-SRV01,10.20.4.212,10.20.0.19,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,4,41,Suspicious
+A0060,2026-11-13 05:30:35,lab.tech01,KIOSK-ED01,203.0.113.77,10.20.0.16,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,1,0,Suspicious
+A0378,2026-11-13 07:02:41,it.admin,NURSE-WS02,10.20.1.190,10.20.0.21,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0405,2026-11-13 07:33:51,billing.officer,RADIOLOGY-WS01,10.20.4.148,10.20.0.6,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0295,2026-11-13 09:03:23,reception01,EHR-SRV01,10.20.4.32,10.20.0.14,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,4,0,Normal
+A0443,2026-11-13 11:23:28,reception01,ADMIN-WS01,10.20.1.195,10.20.0.6,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0537,2026-11-13 11:31:34,dr.patel,ADMIN-WS01,10.20.1.19,10.20.0.15,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Suspicious
+A0244,2026-11-13 12:29:31,it.admin,NURSE-WS02,10.20.1.208,10.20.0.28,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,2,0,Normal
+A0347,2026-11-13 12:32:56,lab.tech01,RADIOLOGY-WS01,10.20.2.80,10.20.0.17,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0502,2026-11-13 12:35:41,reception01,PACS-SRV01,10.20.4.112,10.20.0.23,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,4,0,Suspicious
+A0490,2026-11-13 16:38:24,lab.tech01,LIS-SRV01,10.20.3.190,10.20.0.15,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,36,Suspicious
+A0080,2026-11-13 17:09:31,dr.nguyen,EHR-SRV01,10.20.2.138,10.20.0.23,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0509,2026-11-13 17:11:30,radiographer01,PACS-SRV01,10.20.2.152,10.20.0.17,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0007,2026-11-13 18:35:14,svc.backup,EHR-SRV01,10.20.3.206,10.20.0.29,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Suspicious
+A0375,2026-11-13 18:54:18,radiographer01,LIS-SRV01,10.20.4.138,10.20.0.21,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,1,Normal
+A0340,2026-11-13 22:51:36,it.admin,ADMIN-WS01,198.51.100.150,10.20.0.19,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,2,0,Suspicious
+A0274,2026-11-13 23:15:06,nurse.kim,EHR-SRV01,198.51.100.23,10.20.0.8,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Normal
+A0188,2026-11-14 00:59:57,it.admin,PACS-SRV01,10.20.4.18,10.20.0.14,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,4,0,Normal
+A0113,2026-11-14 01:22:27,svc.backup,EHR-SRV01,10.20.1.82,10.20.0.26,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0237,2026-11-14 02:05:36,svc.backup,EHR-SRV01,10.20.2.84,10.20.0.6,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0268,2026-11-14 02:45:17,it.admin,PACS-SRV01,10.20.1.69,10.20.0.21,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,4,0,Normal
+A0358,2026-11-14 05:14:56,reception01,BILLING-SRV01,10.20.3.94,10.20.0.16,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0566,2026-11-14 05:31:37,lab.tech01,KIOSK-ED01,10.20.4.127,10.20.0.14,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,1,0,Normal
+A0338,2026-11-14 05:42:43,nurse.jones,RADIOLOGY-WS01,203.0.113.45,10.20.0.5,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0582,2026-11-14 07:18:18,nurse.jones,KIOSK-ED01,10.20.1.141,10.20.0.11,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,1,58,Suspicious
+A0368,2026-11-14 09:10:11,reception01,BILLING-SRV01,10.20.3.59,10.20.0.8,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,3,0,Suspicious
+A0320,2026-11-14 09:12:21,nurse.jones,RADIOLOGY-WS01,10.20.4.46,10.20.0.15,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0463,2026-11-14 09:41:59,dr.nguyen,EHR-SRV01,10.20.2.91,10.20.0.7,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0325,2026-11-14 12:57:31,nurse.kim,NURSE-WS02,10.20.2.217,198.51.100.150,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Normal
+A0364,2026-11-14 13:20:01,reception01,EHR-SRV01,10.20.1.146,10.20.0.5,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0074,2026-11-14 16:48:31,lab.tech01,ADMIN-WS01,10.20.1.62,10.20.0.13,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0235,2026-11-14 18:58:41,radiographer01,LIS-SRV01,10.20.2.135,10.20.0.14,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,2,Normal
+A0184,2026-11-14 19:34:51,radiographer01,BILLING-SRV01,10.20.1.144,10.20.0.19,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0485,2026-11-14 19:40:13,dr.nguyen,EHR-SRV01,10.20.2.186,10.20.0.14,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0533,2026-11-14 19:50:04,it.admin,PACS-SRV01,10.20.1.108,10.20.0.27,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0269,2026-11-15 01:32:08,billing.officer,EHR-SRV01,10.20.4.29,10.20.0.23,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0215,2026-11-15 02:05:11,it.admin,RADIOLOGY-WS01,10.20.4.152,10.20.0.22,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0345,2026-11-15 05:06:48,it.admin,RADIOLOGY-WS01,203.0.113.45,10.20.0.29,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,2,0,Suspicious
+A0434,2026-11-15 05:29:00,svc.backup,EHR-SRV01,10.20.4.197,10.20.0.10,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0471,2026-11-15 07:44:33,svc.backup,LIS-SRV01,10.20.4.175,10.20.0.19,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,1,Normal
+A0102,2026-11-15 07:46:50,it.admin,KIOSK-ED01,10.20.3.127,10.20.0.25,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,1,0,Normal
+A0332,2026-11-15 07:54:18,dr.patel,NURSE-WS02,10.20.3.119,10.20.0.28,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0153,2026-11-15 09:56:53,it.admin,KIOSK-ED01,10.20.2.206,10.20.0.9,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,1,0,Normal
+A0530,2026-11-15 10:39:25,billing.officer,LIS-SRV01,10.20.4.37,10.20.0.9,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0043,2026-11-15 10:45:44,dr.patel,EHR-SRV01,10.20.4.112,10.20.0.12,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0057,2026-11-15 11:20:54,it.admin,PACS-SRV01,10.20.1.81,10.20.0.19,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0406,2026-11-15 14:20:44,radiographer01,EHR-SRV01,198.51.100.23,10.20.0.17,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0512,2026-11-15 14:24:22,it.admin,BILLING-SRV01,10.20.2.118,10.20.0.24,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,3,0,Suspicious
+A0201,2026-11-15 14:48:53,reception01,NURSE-WS02,10.20.2.104,10.20.0.15,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0041,2026-11-15 15:30:50,reception01,PACS-SRV01,10.20.1.82,10.20.0.21,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0227,2026-11-15 17:37:44,billing.officer,PACS-SRV01,10.20.3.16,10.20.0.20,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0079,2026-11-15 18:15:36,it.admin,RADIOLOGY-WS01,198.51.100.150,10.20.0.6,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Suspicious
+A0307,2026-11-15 18:31:48,nurse.jones,KIOSK-ED01,10.20.3.220,10.20.0.6,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,1,Normal
+A0455,2026-11-15 18:34:13,it.admin,BILLING-SRV01,10.20.3.150,10.20.0.20,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,3,0,Normal
+A0525,2026-11-15 18:43:37,dr.patel,BILLING-SRV01,10.20.2.90,10.20.0.22,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,3,0,Normal
+A0563,2026-11-15 18:51:56,nurse.jones,PACS-SRV01,198.51.100.150,10.20.0.7,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,4,28,Suspicious
+A0149,2026-11-15 18:58:31,it.admin,BILLING-SRV01,10.20.1.44,10.20.0.7,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,1,Normal
+A0457,2026-11-15 21:42:17,billing.officer,NURSE-WS02,10.20.1.84,10.20.0.25,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0086,2026-11-15 22:57:18,svc.backup,EHR-SRV01,10.20.2.28,10.20.0.19,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0569,2026-11-15 23:45:02,svc.backup,EHR-SRV01,10.20.3.98,10.20.0.9,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0302,2026-11-15 23:50:26,dr.nguyen,PACS-SRV01,10.20.2.155,10.20.0.23,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,4,0,Suspicious
+A0565,2026-11-16 00:18:12,it.admin,PACS-SRV01,10.20.1.215,10.20.0.12,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,4,0,Normal
+A0477,2026-11-16 00:38:56,dr.nguyen,EHR-SRV01,198.51.100.150,10.20.0.19,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0556,2026-11-16 00:44:46,svc.backup,EHR-SRV01,10.20.4.65,10.20.0.9,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0393,2026-11-16 01:16:14,billing.officer,NURSE-WS02,203.0.113.45,10.20.0.28,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Suspicious
+A0103,2026-11-16 01:31:45,dr.nguyen,EHR-SRV01,203.0.113.45,10.20.0.15,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0357,2026-11-16 01:50:45,svc.backup,EHR-SRV01,198.51.100.23,10.20.0.10,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0262,2026-11-16 02:16:49,dr.patel,PACS-SRV01,10.20.1.68,10.20.0.28,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0451,2026-11-16 03:35:39,billing.officer,KIOSK-ED01,10.20.2.72,10.20.0.7,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,1,0,Normal
+A0278,2026-11-16 07:05:17,svc.backup,EHR-SRV01,10.20.2.117,10.20.0.11,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0049,2026-11-16 07:24:21,svc.backup,RADIOLOGY-WS01,10.20.2.129,10.20.0.9,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0256,2026-11-16 07:37:04,billing.officer,EHR-SRV01,203.0.113.45,10.20.0.6,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0599,2026-11-16 09:01:06,it.admin,EHR-SRV01,10.20.1.137,10.20.0.26,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,4,0,Suspicious
+A0158,2026-11-16 09:20:55,it.admin,NURSE-WS02,10.20.3.112,10.20.0.9,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0199,2026-11-16 11:58:00,it.admin,BILLING-SRV01,10.20.2.199,10.20.0.8,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,1,Normal
+A0428,2026-11-16 12:10:40,nurse.kim,PACS-SRV01,10.20.1.74,10.20.0.20,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0203,2026-11-16 12:16:48,radiographer01,ADMIN-WS01,10.20.4.127,10.20.0.10,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,2,0,Normal
+A0501,2026-11-16 12:30:29,nurse.jones,LIS-SRV01,10.20.3.206,10.20.0.16,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0321,2026-11-16 12:40:03,it.admin,EHR-SRV01,10.20.4.80,10.20.0.11,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,4,0,Normal
+A0213,2026-11-16 13:27:11,nurse.kim,RADIOLOGY-WS01,10.20.1.207,10.20.0.24,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0346,2026-11-16 15:59:27,nurse.jones,ADMIN-WS01,10.20.2.187,10.20.0.23,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0319,2026-11-16 16:39:04,billing.officer,ADMIN-WS01,10.20.2.138,10.20.0.8,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0516,2026-11-16 16:46:21,it.admin,RADIOLOGY-WS01,10.20.3.214,10.20.0.14,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0162,2026-11-16 17:30:18,lab.tech01,KIOSK-ED01,203.0.113.45,10.20.0.18,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,1,56,Suspicious
+A0344,2026-11-16 18:26:06,billing.officer,NURSE-WS01,10.20.2.58,10.20.0.8,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0498,2026-11-16 21:03:05,nurse.kim,RADIOLOGY-WS01,198.51.100.150,203.0.113.77,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0291,2026-11-16 21:06:53,dr.patel,ADMIN-WS01,10.20.2.51,198.51.100.150,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0551,2026-11-16 21:09:13,nurse.kim,ADMIN-WS01,10.20.2.109,10.20.0.16,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,2,0,Normal
+A0437,2026-11-16 21:42:31,dr.nguyen,KIOSK-ED01,10.20.3.22,10.20.0.16,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,1,Normal
+A0024,2026-11-17 00:32:05,billing.officer,LIS-SRV01,203.0.113.45,10.20.0.26,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,3,0,Suspicious
+A0011,2026-11-17 00:43:46,svc.backup,EHR-SRV01,10.20.1.184,10.20.0.22,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0070,2026-11-17 00:56:27,reception01,NURSE-WS02,10.20.3.16,10.20.0.7,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,2,0,Normal
+A0212,2026-11-17 01:27:14,lab.tech01,PACS-SRV01,198.51.100.150,10.20.0.29,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,4,0,Suspicious
+A0329,2026-11-17 01:50:06,svc.backup,ADMIN-WS01,198.51.100.23,10.20.0.29,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,2,0,Suspicious
+A0038,2026-11-17 03:23:27,Unknown,PACS-SRV01,10.20.3.169,10.20.0.15,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,4,0,Suspicious
+A0439,2026-11-17 04:04:13,billing.officer,KIOSK-ED01,10.20.1.35,10.20.0.28,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,1,0,Normal
+A0591,2026-11-17 04:10:57,svc.backup,KIOSK-ED01,10.20.1.195,10.20.0.8,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,2,Normal
+A0398,2026-11-17 04:21:07,it.admin,KIOSK-ED01,10.20.3.147,10.20.0.30,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,1,0,Normal
+A0444,2026-11-17 07:19:14,lab.tech01,BILLING-SRV01,10.20.3.15,10.20.0.29,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0010,2026-11-17 08:09:40,it.admin,LIS-SRV01,10.20.4.162,10.20.0.7,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,3,0,Normal
+A0482,2026-11-17 10:39:03,lab.tech01,PACS-SRV01,10.20.1.133,10.20.0.28,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0233,2026-11-17 13:39:25,lab.tech01,PACS-SRV01,198.51.100.150,10.20.0.24,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0151,2026-11-17 19:08:15,it.admin,ADMIN-WS01,10.20.1.102,10.20.0.22,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0059,2026-11-17 21:31:35,lab.tech01,BILLING-SRV01,10.20.4.124,10.20.0.30,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,3,0,Normal
+A0114,2026-11-17 21:38:03,lab.tech01,EHR-SRV01,198.51.100.23,10.20.0.29,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0039,2026-11-17 21:44:18,it.admin,KIOSK-ED01,10.20.2.59,10.20.0.18,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,1,0,Normal
+A0138,2026-11-17 23:34:32,billing.officer,EHR-SRV01,10.20.1.109,10.20.0.20,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Normal
+A0367,2026-11-18 00:00:36,radiographer01,RADIOLOGY-WS01,10.20.1.88,198.51.100.23,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0433,2026-11-18 02:34:22,svc.backup,NURSE-WS02,10.20.3.163,10.20.0.22,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0391,2026-11-18 04:36:22,it.admin,RADIOLOGY-WS01,10.20.2.178,10.20.0.8,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,2,0,Normal
+A0359,2026-11-18 07:07:42,billing.officer,NURSE-WS02,10.20.2.20,10.20.0.26,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,2,0,Suspicious
+A0267,2026-11-18 07:21:00,it.admin,RADIOLOGY-WS01,10.20.3.36,10.20.0.11,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0503,2026-11-18 08:21:13,nurse.kim,RADIOLOGY-WS01,10.20.4.155,10.20.0.30,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0027,2026-11-18 12:56:04,svc.backup,BILLING-SRV01,10.20.3.82,10.20.0.10,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,2,Normal
+A0570,2026-11-18 13:59:31,svc.backup,EHR-SRV01,10.20.2.127,10.20.0.15,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0107,2026-11-18 15:21:42,billing.officer,PACS-SRV01,10.20.4.100,10.20.0.26,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0299,2026-11-18 15:26:34,dr.patel,ADMIN-WS01,10.20.2.131,10.20.0.14,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0416,2026-11-18 15:48:05,billing.officer,PACS-SRV01,10.20.3.168,10.20.0.9,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0489,2026-11-18 17:21:51,it.admin,NURSE-WS02,10.20.1.48,10.20.0.13,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,2,0,Normal
+A0187,2026-11-18 18:01:25,it.admin,NURSE-WS01,10.20.1.200,10.20.0.11,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0171,2026-11-18 18:43:41,it.admin,NURSE-WS01,10.20.4.59,10.20.0.12,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0546,2026-11-18 23:06:39,svc.backup,EHR-SRV01,10.20.3.204,10.20.0.22,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0322,2026-11-19 01:08:39,dr.patel,RADIOLOGY-WS01,10.20.4.119,10.20.0.20,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0242,2026-11-19 01:08:48,svc.backup,EHR-SRV01,10.20.4.25,10.20.0.13,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0396,2026-11-19 01:58:05,radiographer01,KIOSK-ED01,10.20.3.195,10.20.0.22,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,2,Normal
+A0085,2026-11-19 02:05:39,it.admin,RADIOLOGY-WS01,10.20.2.137,10.20.0.23,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0005,2026-11-19 03:49:18,radiographer01,PACS-SRV01,10.20.2.35,10.20.0.17,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,4,1,Normal
+A0118,2026-11-19 04:47:21,dr.nguyen,PACS-SRV01,10.20.3.209,10.20.0.10,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0221,2026-11-19 04:52:50,svc.backup,EHR-SRV01,203.0.113.45,10.20.0.23,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0182,2026-11-19 05:44:15,svc.backup,EHR-SRV01,10.20.4.88,10.20.0.10,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0282,2026-11-19 05:59:53,radiographer01,PACS-SRV01,203.0.113.77,10.20.0.30,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0217,2026-11-19 09:08:17,it.admin,NURSE-WS01,10.20.3.136,10.20.0.9,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,2,0,Normal
+A0514,2026-11-19 09:46:46,it.admin,KIOSK-ED01,10.20.3.129,10.20.0.21,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,1,0,Normal
+A0580,2026-11-19 11:40:43,it.admin,ADMIN-WS01,10.20.1.105,10.20.0.21,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0194,2026-11-19 12:15:19,svc.backup,LIS-SRV01,10.20.2.115,10.20.0.14,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,47,Suspicious
+A0534,2026-11-19 12:43:19,it.admin,RADIOLOGY-WS01,10.20.1.171,10.20.0.25,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,2,0,Normal
+A0399,2026-11-19 12:49:29,it.admin,ADMIN-WS01,10.20.1.133,10.20.0.8,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0389,2026-11-19 13:41:13,it.admin,NURSE-WS02,10.20.4.102,10.20.0.8,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,2,0,Normal
+A0303,2026-11-19 15:56:22,reception01,EHR-SRV01,10.20.3.108,10.20.0.25,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0446,2026-11-19 18:20:50,dr.patel,ADMIN-WS01,203.0.113.45,10.20.0.24,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Suspicious
+A0224,2026-11-19 18:26:34,dr.nguyen,PACS-SRV01,10.20.3.189,10.20.0.30,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0129,2026-11-20 02:46:28,it.admin,PACS-SRV01,10.20.4.103,10.20.0.26,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0395,2026-11-20 03:41:00,billing.officer,LIS-SRV01,10.20.1.80,10.20.0.29,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,2,Normal
+A0407,2026-11-20 04:15:17,nurse.kim,EHR-SRV01,10.20.3.103,10.20.0.10,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0144,2026-11-20 04:20:06,billing.officer,EHR-SRV01,203.0.113.77,10.20.0.14,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0014,2026-11-20 05:56:53,it.admin,NURSE-WS01,10.20.2.24,10.20.0.12,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0483,2026-11-20 05:59:08,reception01,EHR-SRV01,10.20.4.136,10.20.0.30,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0165,2026-11-20 07:02:08,it.admin,NURSE-WS02,10.20.4.142,10.20.0.19,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,2,0,Normal
+A0123,2026-11-20 07:28:06,it.admin,NURSE-WS02,10.20.1.139,10.20.0.25,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0236,2026-11-20 07:31:08,billing.officer,BILLING-SRV01,10.20.4.153,10.20.0.21,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0568,2026-11-20 11:11:11,reception01,LIS-SRV01,203.0.113.45,10.20.0.6,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,3,0,Suspicious
+A0083,2026-11-20 11:14:47,dr.nguyen,PACS-SRV01,10.20.4.35,10.20.0.29,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0082,2026-11-20 12:54:43,it.admin,KIOSK-ED01,203.0.113.77,10.20.0.25,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,1,0,Suspicious
+A0028,2026-11-20 15:00:42,nurse.jones,EHR-SRV01,10.20.3.179,10.20.0.8,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0480,2026-11-20 16:50:35,radiographer01,LIS-SRV01,10.20.3.19,10.20.0.7,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0412,2026-11-20 17:34:11,it.admin,NURSE-WS01,10.20.3.93,10.20.0.26,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0531,2026-11-20 18:16:06,it.admin,EHR-SRV01,203.0.113.77,10.20.0.29,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,4,19,Suspicious
+A0152,2026-11-20 21:45:46,Unknown,ADMIN-WS01,10.20.4.220,203.0.113.45,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0522,2026-11-21 00:10:29,svc.backup,EHR-SRV01,10.20.4.131,10.20.0.14,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0255,2026-11-21 00:23:59,nurse.jones,NURSE-WS02,198.51.100.150,10.20.0.16,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,58,Suspicious
+A0279,2026-11-21 00:24:50,reception01,EHR-SRV01,10.20.4.149,10.20.0.30,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0177,2026-11-21 00:58:58,billing.officer,LIS-SRV01,10.20.4.55,10.20.0.6,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0245,2026-11-21 01:50:34,radiographer01,RADIOLOGY-WS01,198.51.100.150,10.20.0.11,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0248,2026-11-21 02:03:25,it.admin,NURSE-WS01,10.20.2.119,10.20.0.25,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0579,2026-11-21 02:31:58,dr.nguyen,BILLING-SRV01,203.0.113.77,10.20.0.20,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0223,2026-11-21 02:45:27,svc.backup,EHR-SRV01,10.20.4.28,10.20.0.19,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0105,2026-11-21 03:27:28,radiographer01,BILLING-SRV01,10.20.4.112,198.51.100.150,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,3,0,Suspicious
+A0400,2026-11-21 03:51:20,lab.tech01,EHR-SRV01,10.20.3.142,10.20.0.22,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Normal
+A0557,2026-11-21 04:10:45,billing.officer,EHR-SRV01,10.20.1.126,10.20.0.19,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0548,2026-11-21 04:21:39,it.admin,ADMIN-WS01,10.20.1.36,10.20.0.28,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Suspicious
+A0448,2026-11-21 04:33:02,nurse.jones,NURSE-WS02,10.20.2.93,10.20.0.21,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0155,2026-11-21 04:39:34,reception01,PACS-SRV01,10.20.2.161,10.20.0.23,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0571,2026-11-21 04:48:36,it.admin,LIS-SRV01,10.20.4.96,10.20.0.27,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,3,0,Suspicious
+A0127,2026-11-21 07:23:19,nurse.jones,LIS-SRV01,10.20.3.206,10.20.0.20,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0137,2026-11-21 09:18:27,it.admin,EHR-SRV01,10.20.3.71,10.20.0.23,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,4,0,Normal
+A0001,2026-11-21 10:14:08,dr.nguyen,PACS-SRV01,10.20.1.161,10.20.0.18,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Suspicious
+A0488,2026-11-21 12:29:50,it.admin,RADIOLOGY-WS01,10.20.1.143,10.20.0.14,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0419,2026-11-21 13:33:40,dr.nguyen,KIOSK-ED01,203.0.113.77,10.20.0.20,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,1,0,Suspicious
+A0257,2026-11-21 13:44:25,svc.backup,PACS-SRV01,10.20.2.81,10.20.0.7,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0087,2026-11-21 14:54:19,radiographer01,BILLING-SRV01,10.20.4.37,10.20.0.12,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,3,0,Suspicious
+A0122,2026-11-21 16:38:32,nurse.kim,EHR-SRV01,10.20.1.125,10.20.0.30,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0252,2026-11-21 16:43:28,reception01,BILLING-SRV01,203.0.113.45,10.20.0.9,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,3,0,Suspicious
+A0532,2026-11-21 17:24:17,it.admin,LIS-SRV01,10.20.4.157,10.20.0.5,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,40,Suspicious
+A0362,2026-11-21 19:13:55,billing.officer,RADIOLOGY-WS01,10.20.1.62,10.20.0.22,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0157,2026-11-21 19:51:43,it.admin,RADIOLOGY-WS01,203.0.113.45,10.20.0.27,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Normal
+A0536,2026-11-21 22:47:12,nurse.kim,LIS-SRV01,203.0.113.45,10.20.0.28,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0190,2026-11-21 23:25:33,lab.tech01,PACS-SRV01,10.20.2.10,10.20.0.29,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Normal
+A0146,2026-11-22 02:01:09,radiographer01,ADMIN-WS01,203.0.113.45,10.20.0.12,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,33,Suspicious
+A0234,2026-11-22 04:07:11,nurse.jones,NURSE-WS02,10.20.2.140,10.20.0.17,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0040,2026-11-22 04:25:35,reception01,EHR-SRV01,198.51.100.23,10.20.0.18,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,4,0,Suspicious
+A0327,2026-11-22 07:44:07,it.admin,RADIOLOGY-WS01,10.20.4.107,10.20.0.8,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0511,2026-11-22 08:08:41,billing.officer,EHR-SRV01,10.20.4.211,10.20.0.27,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0441,2026-11-22 08:10:50,it.admin,LIS-SRV01,10.20.4.139,10.20.0.15,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,3,0,Normal
+A0186,2026-11-22 08:57:32,it.admin,ADMIN-WS01,10.20.1.126,10.20.0.9,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0318,2026-11-22 10:22:14,it.admin,NURSE-WS01,10.20.3.105,203.0.113.77,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0053,2026-11-22 14:44:16,dr.nguyen,NURSE-WS02,10.20.2.165,10.20.0.24,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0096,2026-11-22 15:26:37,lab.tech01,LIS-SRV01,10.20.1.135,10.20.0.24,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,3,0,Suspicious
+A0376,2026-11-22 16:43:10,svc.backup,EHR-SRV01,10.20.2.124,10.20.0.10,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0504,2026-11-22 18:36:53,it.admin,ADMIN-WS01,198.51.100.150,10.20.0.15,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0452,2026-11-22 21:27:23,lab.tech01,NURSE-WS02,203.0.113.77,10.20.0.24,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Suspicious
+A0191,2026-11-22 21:52:14,dr.nguyen,BILLING-SRV01,10.20.2.80,10.20.0.11,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,3,0,Suspicious
+A0222,2026-11-22 22:45:13,it.admin,ADMIN-WS01,10.20.1.219,10.20.0.30,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0449,2026-11-22 22:48:38,nurse.jones,KIOSK-ED01,198.51.100.150,10.20.0.14,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,1,0,Suspicious
+A0484,2026-11-23 01:01:29,svc.backup,EHR-SRV01,10.20.1.198,10.20.0.11,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0324,2026-11-23 01:24:32,it.admin,NURSE-WS01,203.0.113.45,203.0.113.77,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0426,2026-11-23 02:03:17,lab.tech01,EHR-SRV01,10.20.1.149,10.20.0.20,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0394,2026-11-23 02:40:31,reception01,ADMIN-WS01,203.0.113.77,10.20.0.11,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,2,0,Normal
+A0200,2026-11-23 03:35:20,svc.backup,NURSE-WS01,203.0.113.77,10.20.0.14,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,41,Suspicious
+A0371,2026-11-23 05:51:20,nurse.kim,RADIOLOGY-WS01,10.20.2.11,10.20.0.15,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,2,0,Normal
+A0243,2026-11-23 05:53:15,dr.nguyen,EHR-SRV01,10.20.3.170,10.20.0.18,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0097,2026-11-23 10:54:23,billing.officer,PACS-SRV01,10.20.3.149,10.20.0.25,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0183,2026-11-23 11:23:39,reception01,BILLING-SRV01,10.20.2.44,10.20.0.20,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0285,2026-11-23 12:03:01,radiographer01,LIS-SRV01,10.20.2.208,10.20.0.8,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,3,1,Normal
+A0170,2026-11-23 12:42:30,svc.backup,KIOSK-ED01,10.20.4.90,10.20.0.10,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,1,0,Suspicious
+A0209,2026-11-23 13:41:50,reception01,NURSE-WS02,10.20.1.145,10.20.0.6,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0544,2026-11-23 13:44:51,it.admin,ADMIN-WS01,10.20.2.46,10.20.0.25,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,36,Suspicious
+A0421,2026-11-23 14:19:00,nurse.kim,RADIOLOGY-WS01,10.20.2.213,10.20.0.5,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Suspicious
+A0124,2026-11-23 15:39:10,radiographer01,EHR-SRV01,10.20.3.82,10.20.0.17,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0283,2026-11-23 16:09:36,dr.patel,BILLING-SRV01,10.20.4.148,10.20.0.14,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0055,2026-11-23 16:51:07,svc.backup,EHR-SRV01,198.51.100.150,10.20.0.26,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,4,0,Suspicious
+A0088,2026-11-23 17:25:17,svc.backup,EHR-SRV01,10.20.1.154,10.20.0.26,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0517,2026-11-23 18:50:36,dr.patel,NURSE-WS01,198.51.100.150,10.20.0.23,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Suspicious
+A0145,2026-11-23 18:55:58,dr.patel,EHR-SRV01,10.20.4.80,10.20.0.25,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0559,2026-11-23 19:13:50,radiographer01,PACS-SRV01,10.20.3.198,10.20.0.6,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0063,2026-11-23 19:31:06,dr.patel,EHR-SRV01,10.20.4.132,10.20.0.19,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0250,2026-11-23 21:05:46,Unknown,PACS-SRV01,10.20.1.90,10.20.0.16,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0408,2026-11-23 21:17:28,nurse.kim,LIS-SRV01,10.20.2.218,10.20.0.8,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,3,0,Suspicious
+A0456,2026-11-23 23:02:16,lab.tech01,LIS-SRV01,198.51.100.23,10.20.0.30,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0454,2026-11-24 00:15:39,dr.nguyen,PACS-SRV01,10.20.3.13,10.20.0.15,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Suspicious
+A0425,2026-11-24 00:31:13,radiographer01,NURSE-WS02,10.20.4.89,10.20.0.30,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0550,2026-11-24 01:20:14,nurse.kim,PACS-SRV01,198.51.100.150,10.20.0.11,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0180,2026-11-24 03:11:39,it.admin,RADIOLOGY-WS01,10.20.4.141,10.20.0.15,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0363,2026-11-24 05:02:05,nurse.kim,PACS-SRV01,203.0.113.77,10.20.0.22,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0323,2026-11-24 05:48:53,nurse.kim,PACS-SRV01,10.20.1.183,10.20.0.5,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0377,2026-11-24 07:14:48,nurse.kim,ADMIN-WS01,203.0.113.77,10.20.0.16,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,2,0,Suspicious
+A0539,2026-11-24 14:58:58,nurse.jones,EHR-SRV01,10.20.2.189,10.20.0.25,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0193,2026-11-24 15:13:48,reception01,EHR-SRV01,10.20.2.138,10.20.0.14,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0168,2026-11-24 15:40:46,reception01,RADIOLOGY-WS01,10.20.2.220,10.20.0.26,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0202,2026-11-24 16:37:46,billing.officer,RADIOLOGY-WS01,10.20.3.49,10.20.0.11,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0469,2026-11-24 18:36:38,it.admin,KIOSK-ED01,10.20.1.143,10.20.0.8,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,1,0,Normal
+A0266,2026-11-24 22:49:49,dr.patel,BILLING-SRV01,10.20.2.48,10.20.0.5,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,24,Suspicious
+A0078,2026-11-24 22:55:09,svc.backup,EHR-SRV01,10.20.4.147,10.20.0.20,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0547,2026-11-25 00:12:07,Unknown,LIS-SRV01,10.20.4.137,10.20.0.10,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,13,Suspicious
+A0465,2026-11-25 00:48:39,dr.patel,NURSE-WS01,10.20.2.162,10.20.0.12,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0071,2026-11-25 00:48:48,billing.officer,LIS-SRV01,10.20.4.81,10.20.0.10,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,3,0,Suspicious
+A0135,2026-11-25 00:57:05,reception01,EHR-SRV01,198.51.100.23,10.20.0.22,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0365,2026-11-25 01:22:59,it.admin,KIOSK-ED01,203.0.113.77,10.20.0.24,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,1,0,Suspicious
+A0435,2026-11-25 01:42:34,reception01,RADIOLOGY-WS01,198.51.100.150,10.20.0.29,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,28,Suspicious
+A0281,2026-11-25 02:06:15,dr.patel,BILLING-SRV01,10.20.3.146,10.20.0.30,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0225,2026-11-25 02:41:39,svc.backup,EHR-SRV01,10.20.1.154,10.20.0.25,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0046,2026-11-25 03:17:28,svc.backup,PACS-SRV01,10.20.2.79,10.20.0.15,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,4,0,Suspicious
+A0388,2026-11-25 04:38:56,svc.backup,EHR-SRV01,10.20.4.75,10.20.0.11,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Suspicious
+A0003,2026-11-25 05:17:09,dr.nguyen,EHR-SRV01,203.0.113.77,10.20.0.8,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0112,2026-11-25 07:09:10,reception01,EHR-SRV01,10.20.3.123,10.20.0.26,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0226,2026-11-25 08:00:06,it.admin,NURSE-WS01,10.20.2.140,10.20.0.28,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0211,2026-11-25 08:19:10,nurse.jones,BILLING-SRV01,10.20.4.183,10.20.0.22,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,3,0,Suspicious
+A0493,2026-11-25 08:52:33,it.admin,LIS-SRV01,10.20.2.195,10.20.0.6,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,3,0,Normal
+A0090,2026-11-25 09:40:06,nurse.jones,EHR-SRV01,198.51.100.150,10.20.0.6,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0521,2026-11-25 10:42:28,radiographer01,EHR-SRV01,10.20.2.63,10.20.0.23,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0272,2026-11-25 11:54:07,reception01,PACS-SRV01,10.20.2.216,10.20.0.26,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,4,1,Normal
+A0189,2026-11-25 13:23:57,svc.backup,RADIOLOGY-WS01,10.20.4.106,10.20.0.7,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,18,Suspicious
+A0232,2026-11-25 16:06:51,lab.tech01,KIOSK-ED01,203.0.113.77,10.20.0.11,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,1,0,Suspicious
+A0033,2026-11-25 16:47:09,billing.officer,BILLING-SRV01,10.20.2.214,10.20.0.30,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal
+A0251,2026-11-25 17:43:09,radiographer01,PACS-SRV01,10.20.1.166,10.20.0.25,Honeyfile Access,explorer.exe,,High,Decoy Patient_Records_Export.csv opened,T1005,4,0,Suspicious
+A0045,2026-11-25 18:57:32,nurse.kim,RADIOLOGY-WS01,10.20.4.50,198.51.100.150,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0239,2026-11-25 21:06:47,dr.nguyen,BILLING-SRV01,203.0.113.45,10.20.0.19,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,3,0,Suspicious
+A0261,2026-11-25 21:17:33,radiographer01,PACS-SRV01,203.0.113.45,198.51.100.150,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,4,0,Suspicious
+A0350,2026-11-25 21:43:47,it.admin,KIOSK-ED01,10.20.3.118,10.20.0.30,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,1,0,Suspicious
+A0109,2026-11-25 21:54:35,svc.backup,EHR-SRV01,10.20.1.165,10.20.0.26,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0120,2026-11-25 22:43:59,it.admin,NURSE-WS02,10.20.3.48,10.20.0.19,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,50,Suspicious
+A0492,2026-11-25 23:01:51,svc.backup,ADMIN-WS01,10.20.2.58,10.20.0.15,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,2,Normal
+A0130,2026-11-25 23:15:19,it.admin,ADMIN-WS01,10.20.2.104,10.20.0.26,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0506,2026-11-25 23:18:24,lab.tech01,ADMIN-WS01,10.20.2.62,10.20.0.26,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0131,2026-11-25 23:26:10,svc.backup,EHR-SRV01,10.20.2.215,10.20.0.24,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0044,2026-11-25 23:29:03,svc.backup,PACS-SRV01,10.20.1.126,10.20.0.9,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0558,2026-11-26 00:55:40,billing.officer,PACS-SRV01,203.0.113.77,10.20.0.21,Shadow Copy Deletion,vssadmin.exe,vssadmin delete shadows /all /quiet,Critical,Volume shadow copies deleted,T1490,4,0,Normal
+A0008,2026-11-26 03:58:36,it.admin,NURSE-WS02,10.20.2.177,10.20.0.20,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0567,2026-11-26 04:49:54,svc.backup,EHR-SRV01,10.20.1.47,10.20.0.16,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0125,2026-11-26 05:06:35,nurse.jones,RADIOLOGY-WS01,198.51.100.23,10.20.0.15,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,32,Suspicious
+A0192,2026-11-26 07:15:13,dr.patel,PACS-SRV01,203.0.113.45,10.20.0.19,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0241,2026-11-26 07:36:22,lab.tech01,KIOSK-ED01,10.20.3.162,10.20.0.22,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,1,2,Normal
+A0432,2026-11-26 07:44:24,svc.backup,NURSE-WS02,10.20.3.20,198.51.100.150,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,2,0,Suspicious
+A0150,2026-11-26 12:42:22,nurse.jones,PACS-SRV01,10.20.3.86,10.20.0.10,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,4,0,Suspicious
+A0585,2026-11-26 15:54:34,dr.nguyen,KIOSK-ED01,10.20.1.116,198.51.100.150,Malicious IP Connection,svchost.exe,,High,Outbound connection to known C2 address,T1071,1,0,Suspicious
+A0410,2026-11-26 16:03:25,it.admin,PACS-SRV01,10.20.2.25,10.20.0.11,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,4,0,Normal
+A0258,2026-11-26 16:40:48,nurse.kim,PACS-SRV01,10.20.3.188,10.20.0.18,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,4,1,Normal
+A0348,2026-11-26 18:56:47,svc.backup,KIOSK-ED01,10.20.3.189,10.20.0.22,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,1,0,Normal
+A0518,2026-11-26 22:05:08,lab.tech01,KIOSK-ED01,203.0.113.77,10.20.0.13,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,1,0,Suspicious
+A0156,2026-11-27 00:05:02,svc.backup,NURSE-WS01,10.20.4.168,10.20.0.25,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,2,0,Normal
+A0298,2026-11-27 01:05:42,svc.backup,EHR-SRV01,10.20.3.216,10.20.0.22,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0403,2026-11-27 01:07:58,svc.backup,PACS-SRV01,10.20.4.167,10.20.0.5,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,4,12,Suspicious
+A0073,2026-11-27 01:20:16,dr.patel,NURSE-WS02,198.51.100.150,10.20.0.21,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0331,2026-11-27 01:49:32,lab.tech01,PACS-SRV01,10.20.1.75,10.20.0.25,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,4,0,Normal
+A0397,2026-11-27 03:29:59,svc.backup,EHR-SRV01,10.20.4.157,10.20.0.5,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0094,2026-11-27 03:30:01,it.admin,KIOSK-ED01,198.51.100.23,10.20.0.25,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,1,54,Suspicious
+A0374,2026-11-27 03:58:02,nurse.jones,KIOSK-ED01,10.20.3.149,10.20.0.22,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,1,0,Normal
+A0411,2026-11-27 05:16:23,radiographer01,NURSE-WS02,10.20.3.98,10.20.0.5,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,2,53,Suspicious
+A0164,2026-11-27 08:08:06,nurse.jones,EHR-SRV01,203.0.113.77,10.20.0.22,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0154,2026-11-27 09:10:20,lab.tech01,BILLING-SRV01,10.20.3.142,10.20.0.14,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0301,2026-11-27 11:20:58,lab.tech01,PACS-SRV01,198.51.100.150,10.20.0.22,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,4,43,Suspicious
+A0487,2026-11-27 12:59:43,it.admin,ADMIN-WS01,10.20.4.214,10.20.0.6,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0264,2026-11-27 15:43:57,dr.patel,EHR-SRV01,10.20.2.67,10.20.0.30,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0379,2026-11-27 16:11:24,nurse.kim,RADIOLOGY-WS01,203.0.113.45,10.20.0.21,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0427,2026-11-27 18:15:24,dr.nguyen,ADMIN-WS01,10.20.2.198,10.20.0.6,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0578,2026-11-27 22:14:01,it.admin,EHR-SRV01,10.20.2.77,10.20.0.14,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,4,0,Normal
+A0140,2026-11-27 22:40:11,dr.patel,EHR-SRV01,10.20.1.193,10.20.0.29,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0373,2026-11-27 23:12:16,svc.backup,EHR-SRV01,10.20.1.196,10.20.0.7,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0066,2026-11-28 00:39:47,dr.nguyen,PACS-SRV01,10.20.2.170,10.20.0.11,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,4,0,Normal
+A0004,2026-11-28 00:46:29,it.admin,KIOSK-ED01,10.20.1.106,10.20.0.7,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,1,0,Normal
+A0581,2026-11-28 02:20:29,svc.backup,EHR-SRV01,10.20.2.101,10.20.0.10,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Suspicious
+A0409,2026-11-28 02:30:51,svc.backup,PACS-SRV01,10.20.2.117,10.20.0.20,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0519,2026-11-28 02:58:37,svc.backup,EHR-SRV01,10.20.2.178,10.20.0.19,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0590,2026-11-28 05:22:10,reception01,KIOSK-ED01,10.20.2.139,10.20.0.23,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,1,0,Suspicious
+A0288,2026-11-28 07:11:38,it.admin,EHR-SRV01,198.51.100.23,10.20.0.25,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0336,2026-11-28 09:30:58,lab.tech01,ADMIN-WS01,198.51.100.150,10.20.0.19,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Normal
+A0198,2026-11-28 10:03:17,reception01,EHR-SRV01,10.20.1.28,10.20.0.11,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0240,2026-11-28 10:13:51,nurse.jones,EHR-SRV01,10.20.3.191,10.20.0.24,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0513,2026-11-28 11:26:59,radiographer01,KIOSK-ED01,10.20.1.19,10.20.0.23,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,1,0,Suspicious
+A0333,2026-11-28 12:22:57,radiographer01,ADMIN-WS01,10.20.3.197,10.20.0.7,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0064,2026-11-28 13:31:04,it.admin,EHR-SRV01,10.20.2.48,10.20.0.30,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,4,0,Normal
+A0404,2026-11-28 14:57:56,it.admin,NURSE-WS01,10.20.4.56,10.20.0.29,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,2,0,Normal
+A0100,2026-11-28 15:16:51,nurse.kim,EHR-SRV01,203.0.113.45,10.20.0.9,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Normal
+A0369,2026-11-28 15:29:41,reception01,KIOSK-ED01,203.0.113.45,10.20.0.13,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,1,0,Suspicious
+A0013,2026-11-28 15:38:12,svc.backup,LIS-SRV01,198.51.100.23,10.20.0.22,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,10,Suspicious
+A0418,2026-11-28 15:59:17,it.admin,KIOSK-ED01,10.20.4.44,10.20.0.27,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,1,0,Normal
+A0479,2026-11-28 16:19:21,nurse.jones,PACS-SRV01,10.20.1.37,10.20.0.18,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,4,0,Normal
+A0335,2026-11-28 16:30:51,reception01,ADMIN-WS01,10.20.2.166,10.20.0.17,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0306,2026-11-28 18:28:49,dr.nguyen,NURSE-WS02,10.20.3.196,10.20.0.18,Failed Logon,winlogon.exe,,Low,Single mistyped password,T1110,2,1,Normal
+A0339,2026-11-28 19:31:20,it.admin,BILLING-SRV01,10.20.3.81,10.20.0.6,Admin PowerShell,powershell.exe,powershell.exe Get-Service -Name EHR*,Medium,IT admin checked EHR services,T1059.001,3,0,Normal
+A0093,2026-11-28 21:00:16,lab.tech01,EHR-SRV01,10.20.4.104,10.20.0.26,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0554,2026-11-28 22:17:00,nurse.kim,EHR-SRV01,10.20.2.73,10.20.0.15,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0021,2026-11-28 23:06:03,it.admin,KIOSK-ED01,10.20.1.202,10.20.0.12,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,1,0,Suspicious
+A0025,2026-11-29 00:39:05,radiographer01,RADIOLOGY-WS01,10.20.3.76,10.20.0.11,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,2,0,Normal
+A0386,2026-11-29 01:05:30,svc.backup,EHR-SRV01,10.20.1.208,10.20.0.26,Bulk Patient Record Access,ehr_client.exe,ehr_client.exe --export all,Critical,Export of >500 patient records by one user,T1005,4,0,Suspicious
+A0119,2026-11-29 02:15:06,dr.nguyen,LIS-SRV01,198.51.100.23,10.20.0.24,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,3,0,Suspicious
+A0553,2026-11-29 02:36:35,svc.backup,EHR-SRV01,10.20.2.32,10.20.0.18,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0422,2026-11-29 02:45:47,nurse.kim,RADIOLOGY-WS01,10.20.4.66,10.20.0.13,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,2,0,Normal
+A0075,2026-11-29 03:45:10,dr.nguyen,NURSE-WS01,10.20.4.33,10.20.0.12,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0595,2026-11-29 05:11:00,dr.nguyen,EHR-SRV01,10.20.4.122,10.20.0.21,Mass File Rename,locker.exe,locker.exe --path D:\PACS --ext .locked,Critical,Hundreds of files renamed to .locked,T1486,4,0,Suspicious
+A0429,2026-11-29 08:15:40,reception01,RADIOLOGY-WS01,10.20.3.13,10.20.0.10,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0313,2026-11-29 11:13:29,radiographer01,EHR-SRV01,10.20.4.159,10.20.0.8,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Suspicious
+A0179,2026-11-29 14:17:12,nurse.jones,PACS-SRV01,198.51.100.150,10.20.0.25,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0540,2026-11-29 14:39:10,it.admin,PACS-SRV01,10.20.1.39,10.20.0.20,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,4,0,Normal
+A0458,2026-11-29 15:05:11,it.admin,BILLING-SRV01,10.20.4.153,10.20.0.27,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,3,0,Suspicious
+A0018,2026-11-29 15:15:17,reception01,ADMIN-WS01,10.20.2.148,10.20.0.9,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0161,2026-11-29 21:32:29,it.admin,BILLING-SRV01,10.20.2.159,10.20.0.16,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,3,0,Suspicious
+A0195,2026-11-29 21:35:31,billing.officer,EHR-SRV01,10.20.4.211,10.20.0.21,New Admin Account,net.exe,net localgroup administrators temp.admin /add,High,New account added to local Administrators,T1136.001,4,0,Suspicious
+A0470,2026-11-29 21:47:02,lab.tech01,EHR-SRV01,10.20.1.58,10.20.0.14,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0481,2026-11-29 21:53:35,lab.tech01,PACS-SRV01,10.20.3.130,10.20.0.9,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0555,2026-11-30 00:02:30,dr.nguyen,KIOSK-ED01,10.20.1.118,10.20.0.21,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,1,0,Normal
+A0499,2026-11-30 02:05:52,it.admin,ADMIN-WS01,203.0.113.77,10.20.0.26,Discovery Burst,net.exe,"net group ""Domain Admins"" /domain",Medium,Several reconnaissance commands in 10 minutes,T1087,2,0,Suspicious
+A0091,2026-11-30 02:12:08,svc.backup,EHR-SRV01,10.20.3.145,10.20.0.21,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0230,2026-11-30 02:35:10,billing.officer,EHR-SRV01,198.51.100.150,10.20.0.19,Unusual RDP,mstsc.exe,,High,RDP to EHR server from a workstation never seen before,T1021.001,4,0,Suspicious
+A0089,2026-11-30 04:49:51,lab.tech01,BILLING-SRV01,10.20.3.66,10.20.0.25,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,3,53,Suspicious
+A0309,2026-11-30 05:52:29,it.admin,KIOSK-ED01,10.20.4.172,10.20.0.8,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,1,0,Normal
+A0305,2026-11-30 05:52:50,svc.backup,EHR-SRV01,10.20.3.89,10.20.0.13,Backup Job,backup_agent.exe,backup_agent.exe --target \\backup01\ehr,Low,Nightly EHR backup completed,,4,0,Normal
+A0442,2026-11-30 05:54:23,it.admin,RADIOLOGY-WS01,10.20.4.195,10.20.0.15,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,2,0,Normal
+A0050,2026-11-30 07:05:41,billing.officer,EHR-SRV01,10.20.2.128,10.20.0.10,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Suspicious
+A0438,2026-11-30 08:29:51,dr.patel,EHR-SRV01,198.51.100.150,10.20.0.16,Audit Policy Change,auditpol.exe,auditpol /clear /y,High,Security auditing disabled,T1562.002,4,0,Suspicious
+A0475,2026-11-30 09:10:55,it.admin,LIS-SRV01,10.20.2.206,10.20.0.27,Software Update,wuauclt.exe,wuauclt.exe /detectnow,Low,Windows Update check,,3,0,Suspicious
+A0317,2026-11-30 11:54:10,lab.tech01,KIOSK-ED01,203.0.113.45,10.20.0.20,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,1,0,Suspicious
+A0507,2026-11-30 12:05:37,svc.backup,EHR-SRV01,10.20.4.42,10.20.0.14,Phishing Link Click,msedge.exe,msedge.exe http://staurelia-payroll.example/login,Medium,User clicked link in reported phishing email,T1566.002,4,0,Suspicious
+A0354,2026-11-30 12:48:37,lab.tech01,KIOSK-ED01,10.20.2.208,10.20.0.28,Brute Force,winlogon.exe,,High,Multiple failed logons followed by success,T1110,1,38,Suspicious
+A0197,2026-11-30 13:35:33,dr.nguyen,LIS-SRV01,10.20.4.72,10.20.0.13,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,3,0,Normal
+A0459,2026-11-30 13:47:10,it.admin,EHR-SRV01,10.20.3.185,10.20.0.16,Scheduled Task,schtasks.exe,schtasks /create /tn LabAnalyzerSync /sc daily,Low,Vendor lab-analyser sync task,T1053.005,4,0,Normal
+A0174,2026-11-30 14:13:12,reception01,EHR-SRV01,10.20.3.45,10.20.0.8,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0586,2026-11-30 18:23:08,dr.nguyen,ADMIN-WS01,10.20.3.54,10.20.0.27,Successful Logon,ehr_client.exe,ehr_client.exe --sso,Low,Clinician signed in to EHR,,2,0,Normal
+A0353,2026-11-30 19:43:20,it.admin,PACS-SRV01,10.20.1.200,10.20.0.13,PACS Image Retrieval,pacs_viewer.exe,pacs_viewer.exe --study CT-2026,Low,Radiology image opened,,4,0,Normal
+A0574,2026-11-30 21:23:24,it.admin,NURSE-WS02,203.0.113.77,10.20.0.16,Encoded PowerShell,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0A,High,Hidden encoded PowerShell launched from Word,T1059.001,2,0,Suspicious
+A0185,2026-11-30 23:57:32,it.admin,BILLING-SRV01,10.20.2.52,10.20.0.15,VPN Logon,vpnclient.exe,,Low,On-call doctor connected via VPN,T1078,3,0,Normal

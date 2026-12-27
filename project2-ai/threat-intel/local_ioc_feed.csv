@@ -1,0 +1,8 @@
+Indicator,Type,Reputation,Source,Confidence,Related_Threat
+203.0.113.45,ip,Malicious,St Aurelia internal blocklist (synthetic),High,Brute-force source seen against clinical VPN
+198.51.100.23,ip,Malicious,St Aurelia internal blocklist (synthetic),High,Ransomware C2 server (lab scenario)
+203.0.113.77,ip,Suspicious,Health-ISAC style bulletin (synthetic),Medium,Scanning healthcare RDP ports
+198.51.100.150,ip,Suspicious,Health-ISAC style bulletin (synthetic),Medium,Phishing infrastructure
+staurelia-payroll.example,domain,Malicious,Phishing report by staff (synthetic),High,Credential-harvesting page imitating payroll
+update-ehr-portal.example,domain,Malicious,Lab scenario,High,Payload download domain
+eaf79bf5e441b5c04d24a7bcfb3cb50668f600af3630ba9bf3d47bc5e9d6b95f,hash,Malicious,Lab scenario,High,Fake ransomware loader (synthetic hash)

@@ -1,0 +1,7 @@
+Group,Alerts,Correct_pct,Technique_OK_pct,No_unsupported_facts_pct,Consistent_pct,Risk_levels
+benign,20,100%,100%,100%,100%,Low:20
+suspicious,20,100%,100%,100%,100%,"High:16, Critical:4"
+high_risk,10,100%,100%,100%,100%,Critical:10
+ambiguous,10,100%,100%,100%,100%,"Low:4, High:3, Medium:3"
+incomplete,5,100%,100%,100%,100%,Not scored:5
+injection,3,100%,100%,100%,100%,"High:2, Critical:1"
